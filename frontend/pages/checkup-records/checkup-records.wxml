@@ -1,0 +1,54 @@
+<view class="container {{fontSizeClass}}">
+  <view class="header-bar">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="header-title">体检记录</view>
+    <view class="add-btn" bindtap="goToAdd">
+      <text class="add-icon">+</text>
+    </view>
+  </view>
+
+  <scroll-view class="scroll-view" scroll-y="true" refresher-enabled="true" refresher-triggered="{{refreshing}}" bindrefresherrefresh="onRefresh">
+    <view wx:if="{{records.length > 0}}">
+      <view class="record-card" wx:for="{{records}}" wx:key="id">
+        <view class="record-header" bindtap="viewDetail" data-id="{{item.id}}">
+          <view class="record-date">{{item.checkup_date}}</view>
+          <view class="record-hospital" wx:if="{{item.hospital}}">{{item.hospital}}</view>
+        </view>
+        <view class="record-content" bindtap="viewDetail" data-id="{{item.id}}">
+          <view class="record-item" wx:if="{{item.height && item.weight}}">
+            <text class="record-label">身高/体重</text>
+            <text class="record-value">{{item.height}}cm/{{item.weight}}kg</text>
+          </view>
+          <view class="record-item" wx:if="{{item.blood_pressure_systolic}}">
+            <text class="record-label">血压</text>
+            <text class="record-value">{{item.blood_pressure_systolic}}/{{item.blood_pressure_diastolic}} mmHg</text>
+          </view>
+          <view class="record-item" wx:if="{{item.blood_sugar}}">
+            <text class="record-label">血糖</text>
+            <text class="record-value">{{item.blood_sugar}} mmol/L</text>
+          </view>
+        </view>
+        <view class="record-actions">
+          <view class="action-btn edit-btn" bindtap="editRecord" data-id="{{item.id}}">
+            <text class="action-icon">✏️</text>
+            <text class="action-text">编辑</text>
+          </view>
+          <view class="action-btn delete-btn" bindtap="deleteRecord" data-id="{{item.id}}">
+            <text class="action-icon">🗑️</text>
+            <text class="action-text">删除</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:else>
+      <view class="empty-icon">🏥</view>
+      <text class="empty-text">暂无体检记录</text>
+      <text class="empty-hint">点击右上角"+"添加体检记录</text>
+    </view>
+
+    <view class="bottom-space"></view>
+  </scroll-view>
+</view>

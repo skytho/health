@@ -1,0 +1,37 @@
+.container {
+  min-height: 100vh;
+  padding: 24rpx;
+}
+
+.header-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+}
+
+.summary-card,
+.days-card {
+  background: #fffaf6;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.row,
+.day-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid #f0e4d8;
+}
+
+.row:last-child,
+.day-item:last-child {
+  border-bottom: none;
+}
+
+.strong {
+  font-weight: 700;
+  color: #c97b4d;
+}
+

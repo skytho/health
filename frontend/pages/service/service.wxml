@@ -1,0 +1,39 @@
+<view class="container {{fontSizeClass}}">
+  <view class="type-tabs">
+    <view 
+      class="tab-item {{activeType === item.key ? 'active' : ''}}" 
+      wx:for="{{types}}" 
+      wx:key="key"
+      bindtap="onTypeChange"
+      data-type="{{item.key}}"
+    >
+      {{item.name}}
+    </view>
+  </view>
+
+  <view class="service-list" wx:if="{{services.length > 0}}">
+    <view 
+      class="service-card" 
+      wx:for="{{services}}" 
+      wx:key="id"
+      bindtap="goToDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="service-icon">
+        <image src="{{item.image || '/assets/icons/default-service.png'}}" class="service-image" mode="aspectFit"></image>
+      </view>
+      <view class="service-info">
+        <view class="service-name">{{item.name}}</view>
+        <view class="service-desc">{{item.description}}</view>
+        <view class="service-meta">
+          <text class="service-price">¥{{item.price}}</text>
+          <text class="service-duration">{{item.duration}}分钟</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-tip" wx:else>
+    <text>暂无服务</text>
+  </view>
+</view>

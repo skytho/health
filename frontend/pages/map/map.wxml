@@ -1,0 +1,122 @@
+<view class="container {{fontSizeClass}}">
+  <view class="map-container">
+    <map
+      id="map"
+      class="map"
+      longitude="{{longitude}}"
+      latitude="{{latitude}}"
+      scale="{{scale}}"
+      markers="{{markers}}"
+      show-location="{{true}}"
+      bindmarkertap="onMarkerTap"
+      bindregionchange="onRegionChange"
+    ></map>
+
+    <view class="search-bar">
+      <view class="search-input-wrapper">
+        <image src="/assets/icons/search.png" class="search-icon"></image>
+        <input
+          class="search-input"
+          placeholder="搜索医院、诊所、疗养院..."
+          value="{{searchText}}"
+          bindinput="onSearchInput"
+          confirm-type="search"
+          bindconfirm="doSearch"
+        />
+        <view class="clear-btn" wx:if="{{searchText}}" bindtap="clearSearch">
+          <text class="clear-icon">×</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="filter-tabs">
+      <view
+        class="tab-item {{currentFilter === 'all' ? 'active' : ''}}"
+        bindtap="setFilter"
+        data-filter="all"
+      >
+        全部
+      </view>
+      <view
+        class="tab-item {{currentFilter === 'hospital' ? 'active' : ''}}"
+        bindtap="setFilter"
+        data-filter="hospital"
+      >
+        🏥 医院
+      </view>
+      <view
+        class="tab-item {{currentFilter === 'clinic' ? 'active' : ''}}"
+        bindtap="setFilter"
+        data-filter="clinic"
+      >
+        🏪 诊所
+      </view>
+      <view
+        class="tab-item {{currentFilter === 'nursing' ? 'active' : ''}}"
+        bindtap="setFilter"
+        data-filter="nursing"
+      >
+        🏠 疗养院
+      </view>
+    </view>
+
+    <view class="location-btn" bindtap="goToMyLocation">
+      <image src="/assets/icons/location.png" class="location-icon"></image>
+    </view>
+  </view>
+
+  <view class="poi-panel" wx:if="{{selectedPOI}}">
+    <view class="poi-header">
+      <view class="poi-title">{{selectedPOI.title}}</view>
+      <view class="close-btn" bindtap="closePanel">
+        <text class="close-icon">×</text>
+      </view>
+    </view>
+    <view class="poi-info">
+      <view class="poi-row">
+        <text class="poi-label">📍</text>
+        <text class="poi-text">{{selectedPOI.address}}</text>
+      </view>
+      <view class="poi-row" wx:if="{{selectedPOI.distance}}">
+        <text class="poi-label">📏</text>
+        <text class="poi-text">距离：{{selectedPOI.distance}}</text>
+      </view>
+    </view>
+    <view class="poi-actions">
+      <button class="action-btn nav-btn" bindtap="openNavigation">
+        <text class="btn-icon">🧭</text>
+        <text class="btn-text">导航</text>
+      </button>
+      <button class="action-btn phone-btn" wx:if="{{selectedPOI.phone}}" bindtap="makePhoneCall">
+        <text class="btn-icon">📞</text>
+        <text class="btn-text">电话</text>
+      </button>
+    </view>
+  </view>
+
+  <view class="poi-list" wx:if="{{!selectedPOI && poiList.length > 0}}">
+    <view class="list-header">
+      <text class="list-title">附近地点</text>
+      <text class="list-count">{{poiList.length}}个结果</text>
+    </view>
+    <scroll-view class="list-scroll" scroll-y="true">
+      <view
+        class="list-item"
+        wx:for="{{poiList}}"
+        wx:key="id"
+        bindtap="selectPOI"
+        data-poi="{{item}}"
+      >
+        <view class="item-icon">
+          <image src="{{item.typeIcon}}" class="item-icon-image" mode="aspectFit"></image>
+        </view>
+        <view class="item-info">
+          <view class="item-title">{{item.title}}</view>
+          <view class="item-address">{{item.address}}</view>
+        </view>
+        <view class="item-distance" wx:if="{{item.distance}}">{{item.distance}}</view>
+        <view class="item-arrow">›</view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

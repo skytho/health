@@ -1,0 +1,261 @@
+<view class="container {{fontSizeClass}}">
+  <view class="header-bar">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="header-title">添加体检记录</view>
+    <view class="placeholder"></view>
+  </view>
+
+  <scroll-view class="scroll-view" scroll-y="true">
+    <view class="form-section">
+      <view class="form-title">基本信息</view>
+      
+      <view class="form-item">
+        <view class="form-label">体检日期</view>
+        <picker mode="date" value="{{form.checkupDate}}" bindchange="onDateChange">
+          <view class="picker">{{form.checkupDate || '请选择体检日期'}}</view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">体检医院</view>
+        <input 
+          class="form-input" 
+          placeholder="请输入体检医院" 
+          data-field="hospital"
+          bindinput="onInput"
+          value="{{form.hospital}}"
+        />
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">体检类型</view>
+        <input 
+          class="form-input" 
+          placeholder="请输入体检类型" 
+          data-field="checkupType"
+          bindinput="onInput"
+          value="{{form.checkupType}}"
+        />
+      </view>
+    </view>
+
+    <view class="form-section">
+      <view class="form-title">身体指标</view>
+      
+      <view class="form-row">
+        <view class="form-item half">
+          <view class="form-label">身高 (cm)</view>
+          <input 
+            class="form-input" 
+            placeholder="身高" 
+            data-field="height"
+            bindinput="onInput"
+            type="digit"
+            value="{{form.height}}"
+          />
+        </view>
+        <view class="form-item half">
+          <view class="form-label">体重 (kg)</view>
+          <input 
+            class="form-input" 
+            placeholder="体重" 
+            data-field="weight"
+            bindinput="onInput"
+            type="digit"
+            value="{{form.weight}}"
+          />
+        </view>
+      </view>
+
+      <view class="form-item" wx:if="{{form.bmi}}">
+        <view class="form-label">BMI</view>
+        <view class="form-value bmi">
+          {{form.bmi}}
+          <text class="bmi-tag" wx:if="{{form.bmi < 18.5}}">偏瘦</text>
+          <text class="bmi-tag normal" wx:elif="{{form.bmi >= 18.5 && form.bmi < 24}}">正常</text>
+          <text class="bmi-tag overweight" wx:elif="{{form.bmi >= 24 && form.bmi < 28}}">超重</text>
+          <text class="bmi-tag obese" wx:else>肥胖</text>
+        </view>
+      </view>
+
+      <view class="form-row">
+        <view class="form-item half">
+          <view class="form-label">收缩压</view>
+          <input 
+            class="form-input" 
+            placeholder="mmHg" 
+            data-field="bloodPressureSystolic"
+            bindinput="onInput"
+            type="number"
+            value="{{form.bloodPressureSystolic}}"
+          />
+        </view>
+        <view class="form-item half">
+          <view class="form-label">舒张压</view>
+          <input 
+            class="form-input" 
+            placeholder="mmHg" 
+            data-field="bloodPressureDiastolic"
+            bindinput="onInput"
+            type="number"
+            value="{{form.bloodPressureDiastolic}}"
+          />
+        </view>
+      </view>
+    </view>
+
+    <view class="form-section">
+      <view class="form-title">血液指标</view>
+      
+      <view class="form-item">
+        <view class="form-label">血糖 (mmol/L)</view>
+        <input 
+          class="form-input" 
+          placeholder="请输入血糖" 
+          data-field="bloodSugar"
+          bindinput="onInput"
+          type="digit"
+          value="{{form.bloodSugar}}"
+        />
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">总胆固醇 (mmol/L)</view>
+        <input 
+          class="form-input" 
+          placeholder="请输入总胆固醇" 
+          data-field="totalCholesterol"
+          bindinput="onInput"
+          type="digit"
+          value="{{form.totalCholesterol}}"
+        />
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">甘油三酯 (mmol/L)</view>
+        <input 
+          class="form-input" 
+          placeholder="请输入甘油三酯" 
+          data-field="triglycerides"
+          bindinput="onInput"
+          type="digit"
+          value="{{form.triglycerides}}"
+        />
+      </view>
+
+      <view class="form-row">
+        <view class="form-item half">
+          <view class="form-label">高密度脂蛋白</view>
+          <input 
+            class="form-input" 
+            placeholder="mmol/L" 
+            data-field="hdlCholesterol"
+            bindinput="onInput"
+            type="digit"
+            value="{{form.hdlCholesterol}}"
+          />
+        </view>
+        <view class="form-item half">
+          <view class="form-label">低密度脂蛋白</view>
+          <input 
+            class="form-input" 
+            placeholder="mmol/L" 
+            data-field="ldlCholesterol"
+            bindinput="onInput"
+            type="digit"
+            value="{{form.ldlCholesterol}}"
+          />
+        </view>
+      </view>
+    </view>
+
+    <view class="form-section">
+      <view class="form-title">其他指标</view>
+      
+      <view class="form-item">
+        <view class="form-label">心率 (次/分)</view>
+        <input 
+          class="form-input" 
+          placeholder="请输入心率" 
+          data-field="heartRate"
+          bindinput="onInput"
+          type="number"
+          value="{{form.heartRate}}"
+        />
+      </view>
+
+      <view class="form-row">
+        <view class="form-item half">
+          <view class="form-label">左眼视力</view>
+          <input 
+            class="form-input" 
+            placeholder="视力" 
+            data-field="visionLeft"
+            bindinput="onInput"
+            type="digit"
+            value="{{form.visionLeft}}"
+          />
+        </view>
+        <view class="form-item half">
+          <view class="form-label">右眼视力</view>
+          <input 
+            class="form-input" 
+            placeholder="视力" 
+            data-field="visionRight"
+            bindinput="onInput"
+            type="digit"
+            value="{{form.visionRight}}"
+          />
+        </view>
+      </view>
+
+      <view class="form-row">
+        <view class="form-item half">
+          <view class="form-label">左耳听力</view>
+          <input 
+            class="form-input" 
+            placeholder="听力" 
+            data-field="hearingLeft"
+            bindinput="onInput"
+            value="{{form.hearingLeft}}"
+          />
+        </view>
+        <view class="form-item half">
+          <view class="form-label">右耳听力</view>
+          <input 
+            class="form-input" 
+            placeholder="听力" 
+            data-field="hearingRight"
+            bindinput="onInput"
+            value="{{form.hearingRight}}"
+          />
+        </view>
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">备注</view>
+        <textarea 
+          class="form-textarea" 
+          placeholder="请输入备注" 
+          data-field="notes"
+          bindinput="onInput"
+          value="{{form.notes}}"
+        />
+      </view>
+    </view>
+
+    <view class="button-section">
+      <button 
+        class="save-btn" 
+        bindtap="saveRecord"
+        disabled="{{loading}}"
+      >
+        {{loading ? '保存中...' : '保存'}}
+      </button>
+    </view>
+
+    <view class="bottom-space"></view>
+  </scroll-view>
+</view>

@@ -1,0 +1,58 @@
+<view class="container {{fontSizeClass}}">
+  <view class="header-bar">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="header-title">设置</view>
+    <view class="placeholder"></view>
+  </view>
+
+  <scroll-view class="scroll-view" scroll-y="true">
+    <view class="settings-section">
+      <view class="section-title">显示设置</view>
+      
+      <view class="setting-item">
+        <view class="setting-label">字体大小</view>
+        <picker 
+          mode="selector" 
+          range="{{fontSizeOptions}}" 
+          range-key="label"
+          value="{{fontSizeIndex}}"
+          bindchange="onFontSizeChange"
+        >
+          <view class="setting-value">
+            <text>{{currentFontSizeLabel}}</text>
+            <text class="arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="font-preview">
+        <view class="preview-title">字体预览</view>
+        <view class="preview-text" style="font-size: {{28 * fontSizeValue}}rpx;">
+          这是标准大小的文字，用于预览字体大小效果。
+        </view>
+      </view>
+    </view>
+
+    <view class="settings-section">
+      <view class="section-title">其他设置</view>
+
+      <view class="setting-item">
+        <view class="setting-label">演示模式</view>
+        <switch checked="{{demoMode}}" bindchange="onDemoModeChange" />
+      </view>
+      
+      <view class="setting-item">
+        <view class="setting-label">重置设置</view>
+        <view class="setting-action" bindtap="resetSettings">
+          <text class="action-text">重置</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="version-info">
+      <text class="version-text">版本 1.0.0</text>
+    </view>
+  </scroll-view>
+</view>

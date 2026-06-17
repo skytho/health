@@ -1,0 +1,169 @@
+.container {
+  min-height: 100vh;
+  background: #f2f2f7;
+}
+
+.container.font-size-small {
+  font-size: 25rpx;
+}
+
+.container.font-size-normal {
+  font-size: 28rpx;
+}
+
+.container.font-size-large {
+  font-size: 31rpx;
+}
+
+.container.font-size-xlarge {
+  font-size: 35rpx;
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+  background: #f2f2f7;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding-top: calc(24rpx + env(safe-area-inset-top));
+}
+
+.back-btn,
+.placeholder {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-icon {
+  font-size: 44rpx;
+  line-height: 1;
+  color: #007aff;
+  font-weight: 500;
+}
+
+.header-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1c1c1e;
+  letter-spacing: -0.3rpx;
+}
+
+.scroll-view {
+  height: calc(100vh - 120rpx - env(safe-area-inset-top));
+}
+
+.settings-section {
+  background: #ffffff;
+  margin: 24rpx 32rpx 0;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.04);
+  border: 0.5rpx solid rgba(0, 0, 0, 0.03);
+}
+
+.section-title {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #8e8e93;
+  padding: 32rpx 32rpx 16rpx;
+  text-transform: uppercase;
+  letter-spacing: 0.8rpx;
+}
+
+.setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx;
+  border-bottom: 0.5rpx solid #f2f2f7;
+  transition: background-color 0.2s ease;
+}
+
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+.setting-item:active {
+  background-color: #f2f2f7;
+}
+
+.setting-label {
+  font-size: 32rpx;
+  color: #1c1c1e;
+  font-weight: 400;
+  letter-spacing: -0.2rpx;
+}
+
+.setting-value {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.setting-value text {
+  font-size: 28rpx;
+  color: #8e8e93;
+  font-weight: 400;
+}
+
+.arrow {
+  font-size: 36rpx;
+  color: #c7c7cc;
+  font-weight: 300;
+}
+
+.setting-action {
+  padding: 12rpx 24rpx;
+  border-radius: 16rpx;
+  transition: opacity 0.2s ease;
+}
+
+.setting-action:active {
+  opacity: 0.7;
+}
+
+.action-text {
+  font-size: 28rpx;
+  color: #ff3b30;
+  font-weight: 500;
+}
+
+.font-preview {
+  padding: 32rpx;
+  background: #f9f9f9;
+  margin: 0 32rpx 32rpx;
+  border-radius: 16rpx;
+}
+
+.preview-title {
+  font-size: 24rpx;
+  color: #8e8e93;
+  font-weight: 500;
+  margin-bottom: 16rpx;
+  text-transform: uppercase;
+  letter-spacing: 0.5rpx;
+}
+
+.preview-text {
+  font-size: 28rpx;
+  color: #1c1c1e;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.version-info {
+  text-align: center;
+  padding: 48rpx 32rpx;
+}
+
+.version-text {
+  font-size: 24rpx;
+  color: #c7c7cc;
+  font-weight: 400;
+}

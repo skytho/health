@@ -1,0 +1,75 @@
+<view class="container {{fontSizeClass}}">
+  <view class="search-section">
+    <view class="search-box" bindtap="goToSearch">
+      <image src="/assets/icons/search.png" class="search-icon"></image>
+      <text class="search-placeholder">搜索健康知识、服务...</text>
+    </view>
+  </view>
+
+  <view class="banner-section">
+    <swiper 
+      class="banner-swiper" 
+      indicator-dots="{{true}}" 
+      autoplay="{{true}}" 
+      interval="{{4000}}" 
+      duration="{{500}}"
+      circular="{{true}}"
+    >
+      <swiper-item wx:for="{{banners}}" wx:key="id">
+        <image src="{{item.image}}" class="banner-image" mode="aspectFill"></image>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <view class="health-tip">
+    <view class="tip-icon">
+      <image src="/assets/icons/tip.png" class="tip-image" mode="aspectFit"></image>
+    </view>
+    <view class="tip-text">{{currentTip}}</view>
+  </view>
+
+  <view class="quick-actions">
+    <view class="section-title">快捷功能</view>
+    <view class="action-grid">
+      <view 
+        class="action-item" 
+        wx:for="{{quickActions}}" 
+        wx:key="name"
+        bindtap="goToPage"
+        data-url="{{item.url}}"
+      >
+        <view class="action-icon">
+          <image src="{{item.iconPath}}" class="action-image" mode="aspectFit"></image>
+        </view>
+        <view class="action-name">{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="health-articles">
+    <view class="section-header">
+      <view class="section-title">健康科普</view>
+      <view class="more-link" bindtap="goToArticles">
+        <text>更多</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+    <view class="article-list" wx:if="{{articles.length > 0}}">
+      <view 
+        class="article-item" 
+        wx:for="{{articles}}" 
+        wx:key="id"
+        bindtap="goToArticleDetail"
+        data-id="{{item.id}}"
+      >
+        <view class="article-cover-mini">
+          <image src="{{item.cover || '/assets/icons/hypertension.png'}}" class="cover-mini-image" mode="aspectFill"></image>
+        </view>
+        <view class="article-info-mini">
+          <view class="article-title-mini">{{item.title}}</view>
+          <view class="article-summary-mini">{{item.summary}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

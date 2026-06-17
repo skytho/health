@@ -1,0 +1,231 @@
+<view class="container {{fontSizeClass}}">
+  <view class="header-bar">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="header-title">健康记录</view>
+    <view class="add-btn" bindtap="showAddForm">
+      <text class="add-icon">+</text>
+    </view>
+  </view>
+
+  <scroll-view class="scroll-view" scroll-y="true" refresher-enabled="true" refresher-triggered="{{refreshing}}" bindrefresherrefresh="onRefresh">
+    <view wx:if="{{showList}}">
+      <view class="record-list" wx:if="{{records.length > 0}}">
+        <view class="record-item" wx:for="{{records}}" wx:key="id">
+          <view class="record-header" bindtap="viewDetail" data-id="{{item.id}}">
+            <view class="record-date">{{item.record_time}}</view>
+          </view>
+          <view class="record-values" bindtap="viewDetail" data-id="{{item.id}}">
+            <view class="record-value-item" wx:if="{{item.blood_pressure_systolic}}">
+              <view class="value-label">血压</view>
+              <view class="value-num">{{item.blood_pressure_systolic}}/{{item.blood_pressure_diastolic}}</view>
+            </view>
+            <view class="record-value-item" wx:if="{{item.blood_sugar}}">
+              <view class="value-label">血糖</view>
+              <view class="value-num">{{item.blood_sugar}}</view>
+            </view>
+            <view class="record-value-item" wx:if="{{item.heart_rate}}">
+              <view class="value-label">心率</view>
+              <view class="value-num">{{item.heart_rate}}</view>
+            </view>
+          </view>
+          <view class="record-actions">
+            <view class="action-btn edit-btn" bindtap="editRecord" data-id="{{item.id}}">
+              <text class="action-icon">✏️</text>
+              <text class="action-text">编辑</text>
+            </view>
+            <view class="action-btn delete-btn" bindtap="deleteRecord" data-id="{{item.id}}">
+              <text class="action-icon">🗑️</text>
+              <text class="action-text">删除</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="empty-tip" wx:else>
+        <view class="empty-icon">📝</view>
+        <text>暂无健康记录</text>
+        <text class="empty-hint">点击右上角"+"开始记录</text>
+      </view>
+    </view>
+
+    <view wx:else>
+      <view class="form-section">
+        <view class="form-title">基本信息</view>
+        
+        <view class="form-item">
+          <view class="form-label">身高 (cm)</view>
+          <input 
+            class="form-input" 
+            placeholder="请输入身高" 
+            data-field="height"
+            bindinput="onInput"
+            type="digit"
+            value="{{form.height}}"
+          />
+        </view>
+
+        <view class="form-item">
+          <view class="form-label">体重 (kg)</view>
+          <input 
+            class="form-input" 
+            placeholder="请输入体重" 
+            data-field="weight"
+            bindinput="onInput"
+            type="digit"
+            value="{{form.weight}}"
+          />
+        </view>
+
+        <view class="form-item" wx:if="{{form.bmi}}">
+          <view class="form-label">BMI</view>
+          <view class="form-value bmi">
+            {{form.bmi}}
+            <text class="bmi-tag" wx:if="{{form.bmi < 18.5}}">偏瘦</text>
+            <text class="bmi-tag normal" wx:elif="{{form.bmi >= 18.5 && form.bmi < 24}}">正常</text>
+            <text class="bmi-tag overweight" wx:elif="{{form.bmi >= 24 && form.bmi < 28}}">超重</text>
+            <text class="bmi-tag obese" wx:else>肥胖</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="form-section">
+        <view class="form-title">健康数据</view>
+        
+        <view class="form-row">
+          <view class="form-item half">
+            <view class="form-label">收缩压</view>
+            <input 
+              class="form-input" 
+              placeholder="mmHg" 
+              data-field="bloodPressureSystolic"
+              bindinput="onInput"
+              type="number"
+              value="{{form.bloodPressureSystolic}}"
+            />
+          </view>
+          <view class="form-item half">
+            <view class="form-label">舒张压</view>
+            <input 
+              class="form-input" 
+              placeholder="mmHg" 
+              data-field="bloodPressureDiastolic"
+              bindinput="onInput"
+              type="number"
+              value="{{form.bloodPressureDiastolic}}"
+            />
+          </view>
+        </view>
+
+        <view class="form-item">
+          <view class="form-label">血糖类型</view>
+          <picker 
+            mode="selector" 
+            range="{{bloodSugarOptions}}" 
+            range-key="label"
+            value="{{bloodSugarTypeIndex}}"
+            data-field="bloodSugarType"
+            data-options="{{bloodSugarOptions}}"
+            bindchange="onPickerChange"
+          >
+            <view class="picker">
+              {{bloodSugarOptions[bloodSugarTypeIndex || 0].label}}
+            </view>
+          </picker>
+        </view>
+
+        <view class="form-item">
+          <view class="form-label">血糖值 (mmol/L)</view>
+          <input 
+            class="form-input" 
+            placeholder="请输入血糖" 
+            data-field="bloodSugar"
+            bindinput="onInput"
+            type="digit"
+            value="{{form.bloodSugar}}"
+          />
+        </view>
+
+        <view class="form-item">
+          <view class="form-label">心率 (次/分)</view>
+          <input 
+            class="form-input" 
+            placeholder="请输入心率" 
+            data-field="heartRate"
+            bindinput="onInput"
+            type="number"
+            value="{{form.heartRate}}"
+          />
+        </view>
+
+        <view class="form-item">
+          <view class="form-label">血氧饱和度 (%)</view>
+          <input 
+            class="form-input" 
+            placeholder="请输入血氧饱和度" 
+            data-field="oxygenSaturation"
+            bindinput="onInput"
+            type="digit"
+            value="{{form.oxygenSaturation}}"
+          />
+        </view>
+
+        <view class="form-item">
+          <view class="form-label">体温单位</view>
+          <picker 
+            mode="selector" 
+            range="{{temperatureUnitOptions}}" 
+            range-key="label"
+            value="{{temperatureUnitIndex}}"
+            data-field="temperatureUnit"
+            data-options="{{temperatureUnitOptions}}"
+            bindchange="onPickerChange"
+          >
+            <view class="picker">
+              {{temperatureUnitOptions[temperatureUnitIndex || 0].label}}
+            </view>
+          </picker>
+        </view>
+
+        <view class="form-item">
+          <view class="form-label">体温</view>
+          <input 
+            class="form-input" 
+            placeholder="请输入体温" 
+            data-field="temperature"
+            bindinput="onInput"
+            type="digit"
+            value="{{form.temperature}}"
+          />
+        </view>
+
+        <view class="form-item">
+          <view class="form-label">备注</view>
+          <textarea 
+            class="form-textarea" 
+            placeholder="请输入备注" 
+            data-field="notes"
+            bindinput="onInput"
+            value="{{form.notes}}"
+          />
+        </view>
+      </view>
+
+      <view class="button-section">
+        <button 
+          class="cancel-btn" 
+          bindtap="hideAddForm"
+        >
+          取消
+        </button>
+        <button 
+          class="save-btn" 
+          bindtap="saveRecord"
+          disabled="{{loading}}"
+        >
+          {{loading ? '保存中...' : '保存'}}
+        </button>
+      </view>
+    </view>
+  </scroll-view>
+</view>

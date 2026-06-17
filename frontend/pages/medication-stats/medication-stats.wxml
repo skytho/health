@@ -1,0 +1,18 @@
+<view class="container {{fontSizeClass}}">
+  <view class="header-title">用药依从统计（近7天）</view>
+
+  <view class="summary-card">
+    <view class="row"><text>总用药计划</text><text>{{summary.totalPlans}}</text></view>
+    <view class="row"><text>今日已打卡</text><text>{{summary.checkedToday}}</text></view>
+    <view class="row"><text>今日漏服</text><text>{{summary.missedToday}}</text></view>
+    <view class="row strong"><text>依从率</text><text>{{summary.adherenceRate}}%</text></view>
+  </view>
+
+  <view class="days-card">
+    <view class="day-item" wx:for="{{recentDays}}" wx:key="date">
+      <text>{{item.date}}</text>
+      <text>{{item.checked}} / {{item.total}}</text>
+    </view>
+  </view>
+</view>
+

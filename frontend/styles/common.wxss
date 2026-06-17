@@ -1,0 +1,85 @@
+.font-size-small {
+  font-size: 0.9em;
+}
+
+.text-primary {
+  color: #c97b4d;
+}
+
+.text-secondary {
+  color: #8f7a70;
+}
+
+.text-muted {
+  color: #b29f95;
+}
+
+.bg-card {
+  background: #fffaf6;
+}
+
+.bg-soft {
+  background: #fdf2ea;
+}
+
+.radius-lg {
+  border-radius: 20rpx;
+}
+
+.soft-shadow {
+  box-shadow: 0 4rpx 18rpx rgba(173, 127, 90, 0.08);
+}
+
+.font-size-normal {
+  font-size: 1em;
+}
+
+.font-size-large {
+  font-size: 1.1em;
+}
+
+.font-size-xlarge {
+  font-size: 1.25em;
+}
+
+.text-small {
+  font-size: 24rpx;
+}
+
+.text-normal {
+  font-size: 28rpx;
+}
+
+.text-medium {
+  font-size: 30rpx;
+}
+
+.text-large {
+  font-size: 32rpx;
+}
+
+.text-xlarge {
+  font-size: 36rpx;
+}
+
+.text-xxlarge {
+  font-size: 40rpx;
+}
+
+.page-container {
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: #1c1c1e;
+}
+
+.page-container.font-small {
+  font-size: 25rpx;
+}
+
+.page-container.font-large {
+  font-size: 31rpx;
+}
+
+.page-container.font-xlarge {
+  font-size: 35rpx;
+}

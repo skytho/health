@@ -1,0 +1,92 @@
+<view class="container {{fontSizeClass}}">
+  <view class="header" bindtap="onHeaderTap">
+    <view class="user-section">
+      <view class="avatar">
+        <text wx:if="{{!userInfo}}">👤</text>
+        <image wx:else src="{{userInfo.avatar || ''}}" mode="aspectFill"></image>
+      </view>
+      <view class="user-info">
+        <view class="username">{{userInfo ? (userInfo.nickname || userInfo.username) : '点击登录'}}</view>
+        <view class="user-desc" wx:if="{{userInfo}}">
+          <text class="user-phone">{{userInfo.phone || '未绑定手机'}}</text>
+          <text class="user-id" wx:if="{{userInfo.id}}">ID: {{userInfo.id}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="user-stats" wx:if="{{userInfo}}">
+      <view class="stat-item">
+        <view class="stat-value">{{healthStats.records || 0}}</view>
+        <view class="stat-label">健康记录</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <view class="stat-value">{{healthStats.checkups || 0}}</view>
+        <view class="stat-label">体检报告</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <view class="stat-value">{{healthStats.goals || 0}}</view>
+        <view class="stat-label">健康目标</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu-list">
+    <view class="menu-item" bindtap="goToProfile">
+      <view class="menu-icon">
+        <image src="/assets/icons/personal.png" class="menu-icon-image" mode="aspectFit"></image>
+      </view>
+      <view class="menu-text">个人资料</view>
+      <view class="menu-arrow">›</view>
+    </view>
+    <view class="menu-item" bindtap="goToOrders">
+      <view class="menu-icon">
+        <image src="/assets/icons/my-order.png" class="menu-icon-image" mode="aspectFit"></image>
+      </view>
+      <view class="menu-text">我的订单</view>
+      <view class="menu-arrow">›</view>
+    </view>
+    <view class="menu-item" bindtap="goToSettings">
+      <view class="menu-icon">
+        <image src="/assets/icons/Settings.png" class="menu-icon-image" mode="aspectFit"></image>
+      </view>
+      <view class="menu-text">设置</view>
+      <view class="menu-arrow">›</view>
+    </view>
+  </view>
+
+  <view class="menu-list">
+    <view class="menu-item" bindtap="contactService">
+      <view class="menu-icon">
+        <image src="/assets/icons/customer-service.png" class="menu-icon-image" mode="aspectFit"></image>
+      </view>
+      <view class="menu-text">联系客服</view>
+      <view class="menu-arrow">›</view>
+    </view>
+    <view class="menu-item" bindtap="emergencyHelp">
+      <view class="menu-icon">
+        <image src="/assets/icons/customer-service.png" class="menu-icon-image" mode="aspectFit"></image>
+      </view>
+      <view class="menu-text">紧急求助</view>
+      <view class="menu-arrow">›</view>
+    </view>
+    <view class="menu-item" bindtap="goToEmergencyContacts">
+      <view class="menu-icon">
+        <image src="/assets/icons/customer-service.png" class="menu-icon-image" mode="aspectFit"></image>
+      </view>
+      <view class="menu-text">紧急联系人管理</view>
+      <view class="menu-arrow">›</view>
+    </view>
+    <view class="menu-item" bindtap="goToAbout">
+      <view class="menu-icon">
+        <image src="/assets/icons/we.png" class="menu-icon-image" mode="aspectFit"></image>
+      </view>
+      <view class="menu-text">关于我们</view>
+      <view class="menu-arrow">›</view>
+    </view>
+  </view>
+
+  <view class="logout-section" wx:if="{{userInfo}}">
+    <button class="logout-btn" bindtap="logout">退出登录</button>
+  </view>
+</view>

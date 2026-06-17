@@ -1,0 +1,137 @@
+<view class="container {{fontSizeClass}}">
+  <view class="header-bar">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="header-title">健康数据分析</view>
+    <view class="placeholder"></view>
+  </view>
+
+  <scroll-view class="scroll-view" scroll-y="true">
+    <view class="score-card">
+      <view class="score-header">
+        <view class="score-title">健康评分</view>
+        <view class="score-update">更新于 {{updateTime}}</view>
+      </view>
+      <view class="score-circle">
+        <view class="score-value">{{healthScore}}</view>
+        <view class="score-label">分</view>
+      </view>
+      <view class="score-desc">{{scoreDesc}}</view>
+    </view>
+
+    <view class="data-section">
+      <view class="section-header">
+        <view class="section-title">血压趋势</view>
+        <view class="section-tip">最近7天</view>
+      </view>
+      <view class="chart-container">
+        <view class="chart-y-axis">
+          <view class="y-label">150</view>
+          <view class="y-label">120</view>
+          <view class="y-label">90</view>
+          <view class="y-label">60</view>
+        </view>
+        <view class="chart-main">
+          <view class="chart-x-axis">
+            <view class="x-label" wx:for="{{chartLabels}}" wx:key="*this">{{item}}</view>
+          </view>
+          <view class="chart-bars">
+            <view class="bar-group" wx:for="{{bpData}}" wx:key="*this">
+              <view class="bar systolic" style="height: {{item.systolicHeight}}%;">
+                <view class="bar-value">{{item.systolic}}</view>
+              </view>
+              <view class="bar diastolic" style="height: {{item.diastolicHeight}}%;">
+                <view class="bar-value">{{item.diastolic}}</view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="chart-legend">
+        <view class="legend-item">
+          <view class="legend-color systolic"></view>
+          <view class="legend-text">收缩压</view>
+        </view>
+        <view class="legend-item">
+          <view class="legend-color diastolic"></view>
+          <view class="legend-text">舒张压</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="data-section">
+      <view class="section-header">
+        <view class="section-title">血糖趋势</view>
+        <view class="section-tip">最近7天</view>
+      </view>
+      <view class="line-chart">
+        <view class="line-chart-y">
+          <view class="y-label">12</view>
+          <view class="y-label">9</view>
+          <view class="y-label">6</view>
+          <view class="y-label">3</view>
+        </view>
+        <view class="line-chart-main">
+          <view class="line-chart-x">
+            <view class="x-label" wx:for="{{chartLabels}}" wx:key="*this">{{item}}</view>
+          </view>
+          <view class="line-chart-points">
+            <view 
+              class="point" 
+              wx:for="{{bsData}}" 
+              wx:key="*this"
+              style="left: {{item.left}}%; bottom: {{item.height}}%;"
+            >
+              <view class="point-value">{{item.value}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="data-section">
+      <view class="section-header">
+        <view class="section-title">心率趋势</view>
+        <view class="section-tip">最近7天</view>
+      </view>
+      <view class="line-chart">
+        <view class="line-chart-y">
+          <view class="y-label">120</view>
+          <view class="y-label">100</view>
+          <view class="y-label">80</view>
+          <view class="y-label">60</view>
+        </view>
+        <view class="line-chart-main">
+          <view class="line-chart-x">
+            <view class="x-label" wx:for="{{chartLabels}}" wx:key="*this">{{item}}</view>
+          </view>
+          <view class="line-chart-points">
+            <view 
+              class="point hr" 
+              wx:for="{{hrData}}" 
+              wx:key="*this"
+              style="left: {{item.left}}%; bottom: {{item.height}}%;"
+            >
+              <view class="point-value">{{item.value}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="tips-section">
+      <view class="section-header">
+        <view class="section-title">健康建议</view>
+      </view>
+      <view class="tips-list">
+        <view class="tip-item" wx:for="{{healthTips}}" wx:key="index">
+          <view class="tip-icon">{{item.icon}}</view>
+          <view class="tip-text">{{item.text}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-space"></view>
+  </scroll-view>
+</view>

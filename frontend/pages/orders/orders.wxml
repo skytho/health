@@ -1,0 +1,83 @@
+<view class="container {{fontSizeClass}}">
+  <view class="header-bar">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="header-title">我的订单</view>
+    <view class="placeholder"></view>
+  </view>
+
+  <scroll-view class="scroll-view" scroll-y="true" refresher-enabled="true" refresher-triggered="{{refreshing}}" bindrefresherrefresh="onRefresh">
+    <view class="status-tabs">
+      <view 
+        class="tab-item {{activeStatus === item.key ? 'active' : ''}}" 
+        wx:for="{{statusOptions}}" 
+        wx:key="key"
+        bindtap="onStatusChange"
+        data-status="{{item.key}}"
+      >
+        {{item.label}}
+      </view>
+    </view>
+
+    <view wx:if="{{orders.length === 0 && !loading}}" class="empty">
+      <view class="empty-icon"></view>
+      <view class="empty-text">暂无订单</view>
+      <view class="empty-desc">快去预约服务吧</view>
+      <view class="empty-btn" bindtap="goToService">去预约</view>
+    </view>
+
+    <view wx:else class="order-list">
+      <view 
+        class="order-item" 
+        wx:for="{{orders}}" 
+        wx:key="id"
+      >
+        <view class="order-header" bindtap="goToDetail" data-id="{{item.id}}">
+          <view class="order-service">{{item.serviceName || item.service_name}}</view>
+          <view class="order-status status-{{item.status}}">
+            {{item.statusText || getStatusText(item.status)}}
+          </view>
+        </view>
+        
+        <view class="order-info" bindtap="goToDetail" data-id="{{item.id}}">
+          <view class="info-row">
+            <view class="info-label">预约时间</view>
+            <view class="info-value">{{item.appointmentTime || item.appointment_time}}</view>
+          </view>
+          <view class="info-row">
+            <view class="info-label">联系电话</view>
+            <view class="info-value">{{item.contactPhone || item.contact_phone}}</view>
+          </view>
+          <view class="info-row" wx:if="{{item.address || item.contact_address}}">
+            <view class="info-label">服务地址</view>
+            <view class="info-value">{{item.address || item.contact_address}}</view>
+          </view>
+          <view class="info-row price-row">
+            <view class="info-label">订单金额</view>
+            <view class="info-value price">¥{{item.price}}</view>
+          </view>
+        </view>
+
+        <view class="order-actions">
+          <block wx:if="{{item.status === 'pending'}}">
+            <button class="action-btn cancel" catchtap="cancelOrder" data-id="{{item.id}}">取消订单</button>
+            <button class="action-btn detail" catchtap="goToDetail" data-id="{{item.id}}">查看详情</button>
+          </block>
+          <block wx:elif="{{item.status === 'confirmed'}}">
+            <button class="action-btn detail" catchtap="goToDetail" data-id="{{item.id}}">查看详情</button>
+          </block>
+          <block wx:elif="{{item.status === 'completed'}}">
+            <button class="action-btn detail" catchtap="goToDetail" data-id="{{item.id}}">查看详情</button>
+          </block>
+          <block wx:elif="{{item.status === 'cancelled'}}">
+            <button class="action-btn detail" catchtap="goToDetail" data-id="{{item.id}}">查看详情</button>
+          </block>
+          <block wx:else>
+            <button class="action-btn detail" catchtap="goToDetail" data-id="{{item.id}}">查看详情</button>
+          </block>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

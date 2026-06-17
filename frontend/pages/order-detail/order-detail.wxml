@@ -1,0 +1,91 @@
+<view class="container {{fontSizeClass}}" wx:if="{{order}}">
+  <view class="header-bar">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="header-title">订单详情</view>
+    <view class="placeholder"></view>
+  </view>
+
+  <scroll-view 
+    class="scroll-view" 
+    scroll-y="true" 
+    refresher-enabled="true" 
+    refresher-triggered="{{refreshing}}" 
+    bindrefresherrefresh="onRefresh"
+  >
+    <view class="status-card status-{{order.status}}">
+      <view class="status-icon"></view>
+      <view class="status-text">{{order.statusText}}</view>
+      <view class="status-desc" wx:if="{{order.status === 'pending'}}">等待服务人员确认</view>
+      <view class="status-desc" wx:if="{{order.status === 'confirmed'}}">服务人员已确认，请等待服务</view>
+      <view class="status-desc" wx:if="{{order.status === 'completed'}}">服务已完成</view>
+      <view class="status-desc" wx:if="{{order.status === 'cancelled'}}">订单已取消</view>
+    </view>
+
+    <view class="service-card">
+      <view class="card-title">服务信息</view>
+      <view class="service-info">
+        <image src="{{order.serviceImage || '/assets/icons/health-checkup.png'}}" class="service-icon-image" mode="aspectFit"></image>
+        <view class="service-detail">
+          <view class="service-name">{{order.serviceName || order.service_name}}</view>
+          <view class="service-type">{{order.serviceType === 'medical' ? '医疗服务' : '生活服务'}}</view>
+        </view>
+        <view class="service-price">¥{{order.price}}</view>
+      </view>
+    </view>
+
+    <view class="info-card">
+      <view class="card-title">预约信息</view>
+      <view class="info-list">
+        <view class="info-item">
+          <view class="info-label">订单编号</view>
+          <view class="info-value">{{order.orderNo || order.order_no}}</view>
+        </view>
+        <view class="info-item">
+          <view class="info-label">预约时间</view>
+          <view class="info-value">{{order.appointmentTime || order.appointment_time}}</view>
+        </view>
+        <view class="info-item" wx:if="{{order.address}}">
+          <view class="info-label">服务地址</view>
+          <view class="info-value">{{order.address}}</view>
+        </view>
+        <view class="info-item">
+          <view class="info-label">联系人</view>
+          <view class="info-value">{{order.contactName || order.contact_name}}</view>
+        </view>
+        <view class="info-item">
+          <view class="info-label">联系电话</view>
+          <view class="info-value">{{order.contactPhone || order.contact_phone}}</view>
+        </view>
+        <view class="info-item" wx:if="{{order.notes}}">
+          <view class="info-label">备注</view>
+          <view class="info-value">{{order.notes}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="info-card">
+      <view class="card-title">订单信息</view>
+      <view class="info-list">
+        <view class="info-item">
+          <view class="info-label">订单金额</view>
+          <view class="info-value price">¥{{order.price}}</view>
+        </view>
+        <view class="info-item" wx:if="{{order.createdTime || order.created_time}}">
+          <view class="info-label">创建时间</view>
+          <view class="info-value">{{order.createdTime || order.created_time}}</view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="footer" wx:if="{{order.status === 'pending'}}">
+    <button class="action-btn cancel" bindtap="cancelOrder">取消订单</button>
+  </view>
+
+  <view class="footer" wx:if="{{order.status === 'completed'}}">
+    <button class="action-btn pay" bindtap="goToFeedback" wx:if="{{!order.hasFeedback}}">去评价</button>
+    <button class="action-btn cancel" disabled wx:else>已评价</button>
+  </view>
+</view>

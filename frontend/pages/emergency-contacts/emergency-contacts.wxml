@@ -1,0 +1,28 @@
+<view class="container {{fontSizeClass}}">
+  <view class="header-bar">
+    <view class="header-title">紧急联系人管理</view>
+  </view>
+
+  <view class="form-card">
+    <input placeholder="联系人姓名" value="{{name}}" bindinput="onNameInput" />
+    <input placeholder="联系电话" type="number" value="{{phone}}" bindinput="onPhoneInput" />
+    <input placeholder="关系（如 子女/邻居）" value="{{relation}}" bindinput="onRelationInput" />
+    <button class="add-btn" bindtap="addContact">添加联系人</button>
+  </view>
+
+  <view class="list-card" wx:if="{{contacts.length}}">
+    <view class="item" wx:for="{{contacts}}" wx:key="id">
+      <view class="left">
+        <view class="name">{{item.name}}（{{item.relation}}）</view>
+        <view class="phone">{{item.phone}}</view>
+      </view>
+      <view class="right">
+        <button class="mini call" bindtap="callContact" data-phone="{{item.phone}}">拨打</button>
+        <button class="mini del" bindtap="deleteContact" data-id="{{item.id}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-tip" wx:else>暂无联系人，请先添加</view>
+</view>
+

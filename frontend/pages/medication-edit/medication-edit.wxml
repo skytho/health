@@ -1,0 +1,86 @@
+<view class="container {{fontSizeClass}}">
+  <view class="header-bar">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="header-title">{{id ? '编辑用药' : '添加用药'}}</view>
+    <view class="placeholder"></view>
+  </view>
+
+  <scroll-view class="scroll-view" scroll-y="true">
+    <view class="form-section">
+      <view class="form-item">
+        <view class="label">药品名称 <text class="required">*</text></view>
+        <input 
+          class="input" 
+          placeholder="请输入药品名称" 
+          value="{{name}}"
+          bindinput="onNameInput"
+        />
+      </view>
+
+      <view class="form-item">
+        <view class="label">剂量</view>
+        <input 
+          class="input" 
+          placeholder="如：每次1片" 
+          value="{{dosage}}"
+          bindinput="onDosageInput"
+        />
+      </view>
+
+      <view class="form-item">
+        <view class="label">服用频次</view>
+        <input 
+          class="input" 
+          placeholder="如：每日3次" 
+          value="{{frequency}}"
+          bindinput="onFrequencyInput"
+        />
+      </view>
+
+      <view class="form-item">
+        <view class="label">提醒时间</view>
+        <picker 
+          mode="time" 
+          value="{{reminderTime}}"
+          bindchange="onReminderTimeChange"
+        >
+          <view class="picker">
+            {{reminderTime || '请选择提醒时间'}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-item switch-item">
+        <view class="label">开启提醒</view>
+        <switch 
+          checked="{{isReminderEnabled}}"
+          bindchange="onReminderToggle"
+          color="#1989fa"
+        />
+      </view>
+
+      <view class="form-item">
+        <view class="label">备注</view>
+        <textarea 
+          class="textarea" 
+          placeholder="添加备注信息..." 
+          value="{{notes}}"
+          bindinput="onNotesInput"
+          maxlength="200"
+        />
+      </view>
+    </view>
+
+    <view class="submit-section">
+      <button 
+        class="submit-btn" 
+        bindtap="onSubmit"
+        disabled="{{submitting}}"
+      >
+        {{submitting ? '提交中...' : (id ? '保存修改' : '添加药品')}}
+      </button>
+    </view>
+  </scroll-view>
+</view>

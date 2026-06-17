@@ -1,0 +1,200 @@
+<view class="container {{fontSizeClass}}">
+  <view class="header">
+    <view class="header-left">
+      <view class="greeting">您好！</view>
+      <view class="sub-greeting">今天也要保持健康</view>
+    </view>
+    <view class="ai-btn" bindtap="goToAiAssistant">
+      <text>🤖 AI助手</text>
+    </view>
+  </view>
+
+  <view class="health-stats">
+    <view class="stat-card" bindtap="goToHealthRecords">
+      <view class="stat-icon bp">
+        <image src="/image/blood-pressure.png" class="stat-image" mode="aspectFit"></image>
+      </view>
+      <view class="stat-info">
+        <view class="stat-value">{{latestRecord.bp || '--/--'}}</view>
+        <view class="stat-label">血压</view>
+      </view>
+    </view>
+    <view class="stat-card" bindtap="goToHealthRecords">
+      <view class="stat-icon bs">
+        <image src="/image/blood-sugar.png" class="stat-image" mode="aspectFit"></image>
+      </view>
+      <view class="stat-info">
+        <view class="stat-value">{{latestRecord.bs || '--'}}</view>
+        <view class="stat-label">血糖</view>
+      </view>
+    </view>
+    <view class="stat-card" bindtap="goToHealthRecords">
+      <view class="stat-icon hr">
+        <image src="/image/heart-rate.png" class="stat-image" mode="aspectFit"></image>
+      </view>
+      <view class="stat-info">
+        <view class="stat-value">{{latestRecord.hr || '--'}}</view>
+        <view class="stat-label">心率</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="quick-actions">
+    <view class="section-header">
+      <view class="section-title">快捷功能</view>
+    </view>
+    <view class="action-grid">
+      <view class="action-item" bindtap="goToAddRecord">
+        <view class="action-icon-wrapper add">
+          <image src="/image/record.png" class="action-image" mode="aspectFit"></image>
+        </view>
+        <view class="action-name">添加记录</view>
+      </view>
+      <view class="action-item" bindtap="goToHealthRecords">
+        <view class="action-icon-wrapper records">
+          <image src="/assets/icons/health-records.png" class="action-image" mode="aspectFit"></image>
+        </view>
+        <view class="action-name">健康记录</view>
+      </view>
+      <view class="action-item" bindtap="goToCheckup">
+        <view class="action-icon-wrapper checkup">
+          <image src="/assets/icons/health-checkup.png" class="action-image" mode="aspectFit"></image>
+        </view>
+        <view class="action-name">体检记录</view>
+      </view>
+      <view class="action-item" bindtap="goToMedication">
+        <view class="action-icon-wrapper meds">
+          <image src="/assets/icons/medication-reminder.png" class="action-image" mode="aspectFit"></image>
+        </view>
+        <view class="action-name">用药提醒</view>
+      </view>
+      <view class="action-item" bindtap="goToArchive">
+        <view class="action-icon-wrapper archive">
+          <image src="/assets/icons/personal.png" class="action-image" mode="aspectFit"></image>
+        </view>
+        <view class="action-name">健康档案</view>
+      </view>
+      <view class="action-item" bindtap="goToGoals">
+        <view class="action-icon-wrapper goals">
+          <image src="/image/goal.png" class="action-image" mode="aspectFit"></image>
+        </view>
+        <view class="action-name">健康目标</view>
+      </view>
+      <view class="action-item" bindtap="goToAnalysis">
+        <view class="action-icon-wrapper analysis">
+          <image src="/image/record.png" class="action-image" mode="aspectFit"></image>
+        </view>
+        <view class="action-name">数据分析</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">最近记录</view>
+      <view class="more-link" bindtap="goToHealthRecords">
+        <text>更多</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+    <view class="record-list" wx:if="{{healthRecords.length > 0}}">
+      <view class="record-item" wx:for="{{healthRecords}}" wx:key="id" bindtap="viewRecord" data-id="{{item.id}}">
+        <view class="record-date">{{item.record_time}}</view>
+        <view class="record-values">
+          <view class="record-value-item" wx:if="{{item.blood_pressure_systolic}}">
+            <view class="value-label">血压</view>
+            <view class="value-num">{{item.blood_pressure_systolic}}/{{item.blood_pressure_diastolic}}</view>
+          </view>
+          <view class="record-value-item" wx:if="{{item.blood_sugar}}">
+            <view class="value-label">血糖</view>
+            <view class="value-num">{{item.blood_sugar}}</view>
+          </view>
+          <view class="record-value-item" wx:if="{{item.heart_rate}}">
+            <view class="value-label">心率</view>
+            <view class="value-num">{{item.heart_rate}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="empty-tip" wx:else>
+      <view class="empty-icon">📝</view>
+      <text>暂无健康记录</text>
+      <text class="empty-hint">点击上方"添加记录"开始记录</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">健康档案</view>
+      <view class="more-link" bindtap="goToArchive">
+        <text>编辑</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+    <view class="archive-card" wx:if="{{healthArchive}}">
+      <view class="archive-row">
+        <view class="archive-item">
+          <view class="archive-icon">📋</view>
+          <view class="archive-content">
+            <view class="archive-label">病史</view>
+            <view class="archive-value">{{healthArchive.medical_history || '未填写'}}</view>
+          </view>
+        </view>
+        <view class="archive-item">
+          <view class="archive-icon">⚠️</view>
+          <view class="archive-content">
+            <view class="archive-label">过敏史</view>
+            <view class="archive-value">{{healthArchive.allergy_history || '未填写'}}</view>
+          </view>
+        </view>
+      </view>
+      <view class="archive-row">
+        <view class="archive-item">
+          <view class="archive-icon">👨‍👩‍👧‍👦</view>
+          <view class="archive-content">
+            <view class="archive-label">家族病史</view>
+            <view class="archive-value">{{healthArchive.family_history || '未填写'}}</view>
+          </view>
+        </view>
+        <view class="archive-item">
+          <view class="archive-icon">🏃</view>
+          <view class="archive-content">
+            <view class="archive-label">生活习惯</view>
+            <view class="archive-value">{{healthArchive.lifestyle || '未填写'}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="empty-tip" wx:else>
+      <view class="empty-icon">📋</view>
+      <text>暂无健康档案</text>
+      <text class="empty-hint">完善档案有助于健康管理</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">慢性病管理</view>
+      <view class="more-link" bindtap="goToDiseases">
+        <text>管理</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+    <view class="disease-list" wx:if="{{chronicDiseases.length > 0}}">
+      <view class="disease-item" wx:for="{{chronicDiseases}}" wx:key="id">
+        <view class="disease-icon">🏥</view>
+        <view class="disease-info">
+          <view class="disease-name">{{item.disease_name}}</view>
+          <view class="disease-date" wx:if="{{item.diagnosis_date}}">确诊：{{item.diagnosis_date}}</view>
+        </view>
+        <view class="disease-status active">管理中</view>
+      </view>
+    </view>
+    <view class="empty-tip" wx:else>
+      <view class="empty-icon">🏥</view>
+      <text>暂无慢性病记录</text>
+    </view>
+  </view>
+
+  <view class="bottom-space"></view>
+</view>

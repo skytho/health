@@ -1,0 +1,85 @@
+<view class="container {{fontSizeClass}}" wx:if="{{order}}">
+  <view class="header-bar">
+    <view class="back-btn" bindtap="cancelPay">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="header-title">支付订单</view>
+    <view class="placeholder"></view>
+  </view>
+
+  <scroll-view class="scroll-view" scroll-y="true">
+    <view class="countdown-bar">
+      <view class="countdown-icon"></view>
+      <view class="countdown-text">支付剩余时间</view>
+      <view class="countdown-time">{{countdownText}}</view>
+    </view>
+
+    <view class="order-card">
+      <view class="order-header">
+        <view class="order-icon">
+          <image src="{{order.serviceImage || '/assets/icons/health-checkup.png'}}" class="order-icon-image" mode="aspectFit"></image>
+        </view>
+        <view class="order-info">
+          <view class="order-name">{{order.serviceName || order.service_name}}</view>
+          <view class="order-time">预约时间：{{order.appointmentTime || order.appointment_time}}</view>
+        </view>
+      </view>
+      <view class="order-detail">
+        <view class="detail-item">
+          <view class="detail-label">联系人</view>
+          <view class="detail-value">{{order.contactName || order.contact_name}}</view>
+        </view>
+        <view class="detail-item">
+          <view class="detail-label">联系电话</view>
+          <view class="detail-value">{{order.contactPhone || order.contact_phone}}</view>
+        </view>
+        <view class="detail-item" wx:if="{{order.address}}">
+          <view class="detail-label">服务地址</view>
+          <view class="detail-value">{{order.address}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="pay-section">
+      <view class="section-title">支付方式</view>
+      <view class="pay-methods">
+        <view 
+          class="pay-item {{payMethod === item.key ? 'active' : ''}}" 
+          wx:for="{{payMethods}}" 
+          wx:key="key"
+          bindtap="onPayMethodChange"
+          data-method="{{item.key}}"
+        >
+          <image src="{{item.iconPath}}" class="pay-icon" mode="aspectFit"></image>
+          <view class="pay-name">{{item.name}}</view>
+          <view class="pay-check" wx:if="{{payMethod === item.key}}"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="price-section">
+      <view class="price-row">
+        <view class="price-label">服务费用</view>
+        <view class="price-value">¥{{order.price}}</view>
+      </view>
+      <view class="price-row total">
+        <view class="price-label">应付金额</view>
+        <view class="price-value">¥{{order.price}}</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="footer">
+    <view class="total-price">
+      <text class="price-text">实付金额：</text>
+      <text class="price-num">¥{{order.price}}</text>
+    </view>
+    <button 
+      class="pay-btn" 
+      bindtap="confirmPay"
+      disabled="{{loading}}"
+    >
+      {{loading ? '支付中...' : '确认支付'}}
+    </button>
+  </view>
+</view>

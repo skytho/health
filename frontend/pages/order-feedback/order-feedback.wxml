@@ -1,0 +1,25 @@
+<view class="container {{fontSizeClass}}">
+  <view class="title">订单评价</view>
+
+  <view class="card">
+    <view class="label">服务评分</view>
+    <view class="stars">
+      <text wx:for="{{[1,2,3,4,5]}}" wx:key="*this" class="star {{item <= rating ? 'active' : ''}}" data-value="{{item}}" bindtap="changeRating">★</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="label">评价标签</view>
+    <view class="tag-wrap">
+      <view wx:for="{{tags}}" wx:key="*this" class="tag {{selectedTags.includes(item) ? 'active' : ''}}" data-value="{{item}}" bindtap="toggleTag">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="label">补充意见</view>
+    <textarea placeholder="写下你的建议（可选）" value="{{comment}}" bindinput="onCommentInput" />
+  </view>
+
+  <button class="submit-btn" bindtap="submitFeedback">提交评价</button>
+</view>
+

@@ -1,0 +1,65 @@
+.container {
+  min-height: 100vh;
+  padding: 24rpx;
+}
+
+.title {
+  font-size: 34rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+}
+
+.card {
+  background: #fffaf6;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.label {
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.star {
+  font-size: 48rpx;
+  color: #d8c6b8;
+  margin-right: 12rpx;
+}
+
+.star.active {
+  color: #c97b4d;
+}
+
+.tag-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.tag {
+  padding: 10rpx 16rpx;
+  border-radius: 10rpx;
+  background: #f5ece6;
+  color: #8f7a70;
+}
+
+.tag.active {
+  background: #fff1e6;
+  color: #c97b4d;
+}
+
+textarea {
+  width: 100%;
+  min-height: 180rpx;
+  background: #fff;
+  border-radius: 10rpx;
+  padding: 12rpx;
+}
+
+.submit-btn {
+  margin-top: 24rpx;
+  background: #c97b4d;
+  color: #fff;
+}
+

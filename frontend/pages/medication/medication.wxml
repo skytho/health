@@ -1,0 +1,63 @@
+<view class="container {{fontSizeClass}}">
+  <view class="header-bar">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="header-title">用药提醒</view>
+    <view class="placeholder"></view>
+  </view>
+
+  <scroll-view class="scroll-view" scroll-y="true" refresher-enabled="true" refresher-triggered="{{refreshing}}" bindrefresherrefresh="onRefresh">
+    <view class="add-section">
+      <button class="add-btn" bindtap="goToAdd">+ 添加</button>
+      <button class="stats-btn" bindtap="goToStats">依从统计</button>
+    </view>
+
+    <view wx:if="{{medications.length === 0 && !loading}}" class="empty">
+      <view class="empty-icon">💊</view>
+      <view class="empty-text">暂无用药提醒</view>
+      <view class="empty-desc">点击上方添加按钮创建您的第一个用药提醒</view>
+    </view>
+
+    <view wx:else class="medication-list">
+      <view 
+        class="medication-item" 
+        wx:for="{{medications}}" 
+        wx:key="id"
+      >
+        <view class="medication-info">
+          <view class="medication-name">{{item.name}}</view>
+          <view class="medication-detail" wx:if="{{item.dosage}}">
+            <text class="detail-label">剂量：</text>
+            <text>{{item.dosage}}</text>
+          </view>
+          <view class="medication-detail" wx:if="{{item.frequency}}">
+            <text class="detail-label">频次：</text>
+            <text>{{item.frequency}}</text>
+          </view>
+          <view class="medication-detail" wx:if="{{item.reminder_time}}">
+            <text class="detail-label">提醒：</text>
+            <text>{{item.reminder_time}}</text>
+            <text wx:if="{{item.is_reminder_enabled}}" class="reminder-tag">已开启</text>
+            <text wx:else class="reminder-tag off">已关闭</text>
+          </view>
+          <view class="medication-detail" wx:if="{{item.notes}}">
+            <text class="detail-label">备注：</text>
+            <text>{{item.notes}}</text>
+          </view>
+        </view>
+        <view class="medication-actions">
+          <button
+            class="action-btn checkin"
+            wx:if="{{!todayCheckinMap[item.id + '']}}"
+            bindtap="checkinMedication"
+            data-id="{{item.id}}"
+          >今日打卡</button>
+          <button class="action-btn checked" wx:else disabled>已打卡</button>
+          <button class="action-btn edit" bindtap="goToEdit" data-id="{{item.id}}">编辑</button>
+          <button class="action-btn delete" bindtap="deleteMedication" data-id="{{item.id}}">删除</button>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

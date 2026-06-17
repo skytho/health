@@ -1,0 +1,29 @@
+<view class="container {{fontSizeClass}}">
+  <view class="article-list" wx:if="{{articles.length > 0}}">
+    <view 
+      class="article-card" 
+      wx:for="{{articles}}" 
+      wx:key="id"
+      bindtap="goToDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="article-cover">
+        <image src="{{item.cover || '/assets/icons/spring-health-care.png'}}" class="cover-image" mode="aspectFill"></image>
+      </view>
+      <view class="article-info">
+        <view class="article-title">{{item.title}}</view>
+        <view class="article-summary">{{item.summary}}</view>
+        <view class="article-meta">
+          <text class="article-category">{{item.category}}</text>
+          <text class="article-date">{{item.publishTime}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-tip" wx:else>
+    <text>暂无文章</text>
+    <text class="empty-desc">演示环境可能尚未初始化文章数据</text>
+    <button class="retry-btn" bindtap="loadArticles">重试加载</button>
+  </view>
+</view>

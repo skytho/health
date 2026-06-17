@@ -1,0 +1,120 @@
+.container {
+  min-height: 100vh;
+  background: #f2f2f7;
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+  background: #f2f2f7;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding-top: calc(24rpx + env(safe-area-inset-top));
+}
+
+.back-btn,
+.placeholder {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-icon {
+  font-size: 44rpx;
+  line-height: 1;
+  color: #007aff;
+  font-weight: 500;
+}
+
+.header-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1c1c1e;
+  letter-spacing: -0.3rpx;
+}
+
+.scroll-view {
+  height: calc(100vh - 120rpx - env(safe-area-inset-top));
+}
+
+.form-section {
+  background: #ffffff;
+  margin: 24rpx 32rpx 0;
+  border-radius: 20rpx;
+  padding: 36rpx 32rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.04);
+  border: 0.5rpx solid rgba(0, 0, 0, 0.03);
+}
+
+.form-item {
+  display: flex;
+  flex-direction: column;
+  padding: 24rpx 0;
+  border-bottom: 0.5rpx solid #f2f2f7;
+}
+
+.form-item:last-child {
+  border-bottom: none;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #8e8e93;
+  margin-bottom: 16rpx;
+  font-weight: 400;
+}
+
+.form-input {
+  width: 100%;
+  height: 88rpx;
+  background: #f2f2f7;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  font-size: 30rpx;
+  color: #1c1c1e;
+  box-sizing: border-box;
+  font-weight: 400;
+  letter-spacing: -0.2rpx;
+}
+
+.button-section {
+  padding: 48rpx 32rpx 0;
+}
+
+.save-btn {
+  width: 100%;
+  height: 100rpx;
+  background: linear-gradient(135deg, #34c759 0%, #30d158 100%);
+  color: #fff;
+  font-size: 34rpx;
+  font-weight: 600;
+  border-radius: 20rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 12rpx rgba(52, 199, 89, 0.3);
+}
+
+.save-btn::after {
+  border: none;
+}
+
+.save-btn[disabled] {
+  background: #c7c7cc;
+  color: #8e8e93;
+  box-shadow: none;
+}
+
+.save-btn:active {
+  opacity: 0.85;
+}
+
+.bottom-space {
+  height: 40rpx;
+}

@@ -1,0 +1,53 @@
+<view class="container {{fontSizeClass}}">
+  <view class="login-content">
+    <view class="logo-section">
+      <view class="logo">
+        <image src="/assets/icons/health.png" class="logo-image" mode="aspectFit"></image>
+      </view>
+      <view class="title">智慧康养平台</view>
+      <view class="subtitle">健康管理，贴心守护</view>
+    </view>
+
+    <view class="wechat-login-section">
+      <view class="form-section">
+        <button 
+          class="avatar-btn" 
+          open-type="chooseAvatar" 
+          bindchooseavatar="onChooseAvatar"
+        >
+          <image wx:if="{{avatarUrl}}" src="{{avatarUrl}}" class="avatar-img"></image>
+          <view wx:else class="avatar-placeholder">
+            <text class="placeholder-text">点击选择头像</text>
+          </view>
+        </button>
+        
+        <view class="nickname-section">
+          <input 
+            class="nickname-input" 
+            type="nickname" 
+            placeholder="请输入昵称" 
+            placeholder-class="input-placeholder"
+            value="{{nickname}}"
+            bindinput="onNicknameInput"
+          />
+        </view>
+      </view>
+      
+      <button 
+        class="wechat-login-btn" 
+        bindtap="onWechatLogin"
+        disabled="{{loading || !nickname || !avatarUrl}}"
+      >
+        <text class="wechat-icon">✓</text>
+        <text>{{loading ? '登录中...' : '微信一键登录'}}</text>
+      </button>
+    </view>
+
+    <view class="tips">
+      <text>登录即表示同意</text>
+      <text class="link" bindtap="showAgreement">《用户协议》</text>
+      <text>和</text>
+      <text class="link" bindtap="showPrivacy">《隐私政策》</text>
+    </view>
+  </view>
+</view>

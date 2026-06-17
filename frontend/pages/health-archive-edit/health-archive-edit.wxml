@@ -1,0 +1,61 @@
+<view class="container {{fontSizeClass}}">
+  <view class="header-bar">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="header-title">健康档案</view>
+    <view class="placeholder"></view>
+  </view>
+
+  <scroll-view class="scroll-view" scroll-y="true">
+    <view class="form-section">
+      <view class="form-title">病史信息</view>
+      
+      <view class="form-item">
+        <view class="form-label">病史</view>
+        <textarea class="form-textarea" placeholder="请输入病史信息" data-field="medicalHistory" bindinput="onInput" value="{{form.medicalHistory}}" />
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">过敏史</view>
+        <textarea class="form-textarea" placeholder="请输入过敏史" data-field="allergyHistory" bindinput="onInput" value="{{form.allergyHistory}}" />
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">用药情况</view>
+        <textarea class="form-textarea" placeholder="请输入用药情况" data-field="medication" bindinput="onInput" value="{{form.medication}}" />
+      </view>
+    </view>
+
+    <view class="form-section">
+      <view class="form-title">家族信息</view>
+      
+      <view class="form-item">
+        <view class="form-label">家族病史</view>
+        <textarea class="form-textarea" placeholder="请输入家族病史" data-field="familyHistory" bindinput="onInput" value="{{form.familyHistory}}" />
+      </view>
+    </view>
+
+    <view class="form-section">
+      <view class="form-title">生活习惯</view>
+      
+      <view class="form-item">
+        <view class="form-label">生活习惯</view>
+        <textarea class="form-textarea" placeholder="请输入生活习惯" data-field="lifestyle" bindinput="onInput" value="{{form.lifestyle}}" />
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">健康目标</view>
+        <textarea class="form-textarea" placeholder="请输入健康目标" data-field="healthGoals" bindinput="onInput" value="{{form.healthGoals}}" />
+      </view>
+    </view>
+
+    <view class="button-section">
+      <button class="save-btn" bindtap="saveArchive" disabled="{{loading}}">
+        {{loading ? '保存中...' : '保存'}}
+      </button>
+    </view>
+
+    <view class="bottom-space"></view>
+  </scroll-view>
+</view>

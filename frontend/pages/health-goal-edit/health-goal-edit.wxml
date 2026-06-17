@@ -1,0 +1,80 @@
+<view class="container {{fontSizeClass}}">
+  <view class="header-bar">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="header-title">添加健康目标</view>
+    <view class="placeholder"></view>
+  </view>
+
+  <scroll-view class="scroll-view" scroll-y="true">
+    <view class="form-section">
+      <view class="form-title">目标信息</view>
+      
+      <view class="form-item">
+        <view class="form-label">目标类型</view>
+        <picker mode="selector" range="{{goalTypeOptions}}" range-key="label" value="{{goalTypeIndex}}" bindchange="onGoalTypeChange">
+          <view class="picker">{{goalTypeOptions[goalTypeIndex].label}}</view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">目标名称</view>
+        <input class="form-input" placeholder="请输入目标名称" data-field="goalName" bindinput="onInput" value="{{form.goalName}}" />
+      </view>
+    </view>
+
+    <view class="form-section">
+      <view class="form-title">目标数值</view>
+      
+      <view class="form-row">
+        <view class="form-item half">
+          <view class="form-label">当前值</view>
+          <input class="form-input" placeholder="当前值" data-field="currentValue" bindinput="onInput" type="digit" value="{{form.currentValue}}" />
+        </view>
+        <view class="form-item half">
+          <view class="form-label">目标值</view>
+          <input class="form-input" placeholder="目标值" data-field="targetValue" bindinput="onInput" type="digit" value="{{form.targetValue}}" />
+        </view>
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">单位</view>
+        <input class="form-input" placeholder="例如: kg, mmHg" data-field="unit" bindinput="onInput" value="{{form.unit}}" />
+      </view>
+    </view>
+
+    <view class="form-section">
+      <view class="form-title">时间范围</view>
+      
+      <view class="form-item">
+        <view class="form-label">开始日期</view>
+        <picker mode="date" value="{{form.startDate}}" bindchange="onStartDateChange">
+          <view class="picker">{{form.startDate || '请选择开始日期'}}</view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">目标日期</view>
+        <picker mode="date" value="{{form.targetDate}}" bindchange="onTargetDateChange">
+          <view class="picker">{{form.targetDate || '请选择目标日期'}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="form-section">
+      <view class="form-title">备注</view>
+      <view class="form-item">
+        <textarea class="form-textarea" placeholder="请输入备注" data-field="notes" bindinput="onInput" value="{{form.notes}}" />
+      </view>
+    </view>
+
+    <view class="button-section">
+      <button class="save-btn" bindtap="saveGoal" disabled="{{loading}}">
+        {{loading ? '保存中...' : '保存'}}
+      </button>
+    </view>
+
+    <view class="bottom-space"></view>
+  </scroll-view>
+</view>

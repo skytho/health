@@ -1,0 +1,32 @@
+<view class="container {{fontSizeClass}}" wx:if="{{article}}">
+  <scroll-view class="scroll-view" scroll-y="true">
+    <view class="article-header">
+      <image src="{{article.cover || '/assets/icons/default-article.png'}}" class="article-cover" mode="aspectFill"></image>
+    </view>
+
+    <view class="article-content">
+      <view class="article-title">{{article.title}}</view>
+      
+      <view class="article-meta">
+        <view class="meta-item">
+          <text class="meta-label">分类：</text>
+          <text class="meta-value">{{article.category}}</text>
+        </view>
+        <view class="meta-item">
+          <text class="meta-label">发布时间：</text>
+          <text class="meta-value">{{article.publishTime}}</text>
+        </view>
+      </view>
+
+      <view class="article-body">
+        <block wx:for="{{article.contentArray}}" wx:key="index">
+          <text>{{item}}</text>
+        </block>
+      </view>
+    </view>
+  </scroll-view>
+</view>
+
+<view class="empty-tip" wx:else>
+  <text>文章不存在</text>
+</view>

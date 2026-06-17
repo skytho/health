@@ -1,0 +1,119 @@
+@import "/styles/common.wxss";
+
+page {
+  background-color: #fdf7f2;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: #3a2f2b;
+}
+
+view, text {
+  box-sizing: border-box;
+}
+
+.container {
+  background: #fdf7f2;
+  color: #3a2f2b;
+}
+
+.card,
+.section,
+.menu-list,
+.service-card,
+.article-card {
+  background: #fffaf6;
+  border: 1rpx solid #f1e4d8;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 18rpx rgba(173, 127, 90, 0.08);
+}
+
+/* Global warm theme overrides for all pages */
+page,
+.container {
+  background-color: #fdf7f2 !important;
+  color: #3a2f2b !important;
+}
+
+.header,
+.header-bar {
+  background: linear-gradient(135deg, #d89b6b 0%, #c97b4d 100%) !important;
+}
+
+.section,
+.section-card,
+.card,
+.service-card,
+.article-card,
+.record-item,
+.archive-card,
+.menu-list,
+.settings-section,
+.quick-actions,
+.features,
+.health-articles,
+.type-tabs,
+.search-box {
+  background: #fffaf6 !important;
+  border-color: #f1e4d8 !important;
+}
+
+.section-title,
+.setting-label,
+.tab-item,
+.article-summary,
+.service-desc,
+.empty-tip,
+.empty-desc,
+.version-text,
+.record-date,
+.archive-label,
+.value-label,
+.user-desc,
+.search-placeholder {
+  color: #8f7a70 !important;
+}
+
+.tab-item.active,
+.more-link,
+.action-text,
+.retry-btn,
+.text-primary,
+.service-price,
+.value-num,
+.article-category {
+  color: #c97b4d !important;
+}
+
+.tab-item.active::after {
+  background: #c97b4d !important;
+}
+
+.logout-btn,
+.setting-action,
+.action-btn,
+.primary-btn,
+.submit-btn {
+  background: #fff4ea !important;
+  color: #c97b4d !important;
+  border-color: #efceb6 !important;
+}
+
+input,
+textarea,
+picker,
+switch {
+  color: #3a2f2b !important;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  line-height: normal;
+}
+
+button::after {
+  border: none;
+}
