@@ -1,7 +1,7 @@
 <view class="container {{fontSizeClass}}">
   <view class="header">
     <view class="header-left">
-      <view class="greeting">您好！</view>
+      <view class="greeting">您好<text wx:if="{{userName}}">，{{userName}}</text>！</view>
       <view class="sub-greeting">今天也要保持健康</view>
     </view>
     <view class="ai-btn" bindtap="goToAiAssistant">

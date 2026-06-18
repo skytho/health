@@ -23,6 +23,7 @@
     "compileHotReLoad": true
   },
   "compileType": "miniprogram",
+  "projectname": "",
   "simulatorPluginLibVersion": {},
   "packOptions": {
     "ignore": [],

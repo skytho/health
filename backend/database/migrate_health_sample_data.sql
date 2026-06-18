@@ -1,4 +1,4 @@
-USE health_platform;
+USE _db;
 
 -- 插入示例健康档案数据
 INSERT INTO health_archives (user_id, medical_history, allergy_history, medication, family_history, lifestyle, health_goals) 

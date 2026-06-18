@@ -1,11 +1,5 @@
 {
   "version": "2.0",
   "envId": "prod-5g3fzwbg1c0d9bfd",
-  "functionRoot": "./",
-  "framework": {
-    "name": "express",
-    "plugins": {},
-    "hooks": {},
-    "requirement": {}
-  }
+  "serviceName": "express-ddu6"
 }

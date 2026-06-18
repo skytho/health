@@ -20,74 +20,125 @@
   font-size: 35rpx;
 }
 
+/* ===== 顶部问候区 ===== */
 .header {
-  background: linear-gradient(135deg, #d89b6b 0%, #c97b4d 100%);
-  padding: 60rpx 32rpx 40rpx;
+  background: linear-gradient(160deg, #d89b6b 0%, #c97b4d 40%, #b5683a 100%);
+  padding: 60rpx 36rpx 48rpx;
+  padding-top: calc(60rpx + env(safe-area-inset-top));
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 头部装饰圆 */
+.header::after {
+  content: '';
+  position: absolute;
+  right: -40rpx;
+  top: -40rpx;
+  width: 240rpx;
+  height: 240rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
 }
 
 .header-left {
   flex: 1;
+  position: relative;
+  z-index: 1;
 }
 
 .greeting {
-  font-size: 36rpx;
+  font-size: 40rpx;
   font-weight: 700;
   color: #ffffff;
   margin-bottom: 8rpx;
+  letter-spacing: -0.3rpx;
 }
 
 .sub-greeting {
   font-size: 26rpx;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 400;
 }
 
 .ai-btn {
-  background: rgba(255, 255, 255, 0.2);
-  padding: 16rpx 24rpx;
+  background: rgba(255, 255, 255, 0.22);
+  padding: 18rpx 28rpx;
   border-radius: 40rpx;
   font-size: 26rpx;
   color: #ffffff;
-  backdrop-filter: blur(10rpx);
+  font-weight: 500;
+  position: relative;
+  z-index: 1;
+  border: 1rpx solid rgba(255, 255, 255, 0.15);
+  transition: all 0.2s ease;
 }
 
+.ai-btn:active {
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(0.96);
+}
+
+/* ===== 健康指标卡片 ===== */
 .health-stats {
   padding: 0 32rpx;
-  margin-top: -32rpx;
+  margin-top: -36rpx;
   display: flex;
   gap: 16rpx;
+  position: relative;
+  z-index: 2;
 }
 
 .stat-card {
   flex: 1;
-  background: #ffffff;
+  background: #fffaf6;
   border-radius: 20rpx;
-  padding: 24rpx 16rpx;
+  padding: 28rpx 16rpx 24rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
-  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4rpx 20rpx rgba(173, 127, 90, 0.10);
+  border: 1rpx solid #f1e4d8;
+  transition: all 0.2s ease;
 }
 
 .stat-card:active {
   opacity: 0.9;
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 10rpx rgba(173, 127, 90, 0.08);
 }
 
 .stat-icon {
   font-size: 48rpx;
-  margin-bottom: 12rpx;
-  width: 80rpx;
-  height: 80rpx;
+  margin-bottom: 14rpx;
+  width: 88rpx;
+  height: 88rpx;
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: 50%;
+}
+
+/* 每个指标用不同的暖色圆底 */
+.stat-icon.bp {
+  background: #fff0ea;
+}
+
+.stat-icon.bs {
+  background: #fff5ed;
+}
+
+.stat-icon.hr {
+  background: #fef2e8;
 }
 
 .stat-image {
-  width: 60rpx;
-  height: 60rpx;
+  width: 52rpx;
+  height: 52rpx;
   display: block;
 }
 
@@ -98,103 +149,141 @@
 }
 
 .stat-value {
-  font-size: 28rpx;
+  font-size: 30rpx;
   font-weight: 700;
-  color: #1c1c1e;
-  margin-bottom: 4rpx;
+  color: #3a2f2b;
+  margin-bottom: 6rpx;
+  letter-spacing: -0.2rpx;
 }
 
 .stat-label {
   font-size: 22rpx;
-  color: #8e8e93;
+  color: #8f7a70;
+  font-weight: 500;
 }
 
+/* ===== 快捷功能 ===== */
 .quick-actions {
   background: #fffaf6;
-  margin: 24rpx 32rpx 0;
-  padding: 32rpx;
+  margin: 28rpx 32rpx 0;
+  padding: 36rpx 32rpx 32rpx;
   border-radius: 20rpx;
-  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2rpx 16rpx rgba(173, 127, 90, 0.06);
+  border: 1rpx solid #f1e4d8;
 }
 
 .section-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 24rpx;
+  margin-bottom: 28rpx;
 }
 
 .section-title {
   font-size: 30rpx;
   font-weight: 700;
-  color: #1c1c1e;
+  color: #3a2f2b;
+  letter-spacing: -0.2rpx;
 }
 
 .more-link {
   display: flex;
   align-items: center;
+  gap: 4rpx;
   font-size: 26rpx;
   color: #c97b4d;
+  font-weight: 500;
 }
 
 .more-link .arrow {
   font-size: 32rpx;
-  margin-left: 4rpx;
-  line-height: 1;
+  font-weight: 400;
 }
 
 .action-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32rpx 16rpx;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24rpx 12rpx;
 }
 
 .action-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 16rpx 8rpx;
+  padding: 12rpx 4rpx;
+  transition: all 0.2s ease;
 }
 
 .action-item:active {
-  opacity: 0.7;
+  opacity: 0.75;
+  transform: scale(0.95);
 }
 
 .action-icon-wrapper {
-  width: 112rpx;
-  height: 112rpx;
-  border-radius: 28rpx;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 24rpx;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 12rpx;
+  margin-bottom: 14rpx;
+  transition: transform 0.2s ease;
 }
 
-.action-emoji {
-  font-size: 48rpx;
+/* 每个快捷功能图标用不同的暖色渐变 */
+.action-icon-wrapper.add {
+  background: linear-gradient(135deg, #fef0e6 0%, #fde4d2 100%);
+}
+
+.action-icon-wrapper.records {
+  background: linear-gradient(135deg, #fef5ed 0%, #fdebd6 100%);
+}
+
+.action-icon-wrapper.checkup {
+  background: linear-gradient(135deg, #fef7f1 0%, #fdefde 100%);
+}
+
+.action-icon-wrapper.meds {
+  background: linear-gradient(135deg, #fef3ed 0%, #fde7db 100%);
+}
+
+.action-icon-wrapper.archive {
+  background: linear-gradient(135deg, #fef6f0 0%, #fdedde 100%);
+}
+
+.action-icon-wrapper.goals {
+  background: linear-gradient(135deg, #fef4ec 0%, #fde8d8 100%);
+}
+
+.action-icon-wrapper.analysis {
+  background: linear-gradient(135deg, #fef5ee 0%, #fde9da 100%);
 }
 
 .action-image {
-  width: 64rpx;
-  height: 64rpx;
+  width: 52rpx;
+  height: 52rpx;
   display: block;
 }
 
 .action-name {
   font-size: 24rpx;
-  color: #1c1c1e;
+  color: #3a2f2b;
   font-weight: 500;
   text-align: center;
+  letter-spacing: -0.1rpx;
 }
 
+/* ===== 通用区块样式 ===== */
 .section {
   background: #fffaf6;
-  margin: 24rpx 32rpx 0;
-  padding: 32rpx;
+  margin: 28rpx 32rpx 0;
+  padding: 36rpx 32rpx 32rpx;
   border-radius: 20rpx;
-  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2rpx 16rpx rgba(173, 127, 90, 0.06);
+  border: 1rpx solid #f1e4d8;
 }
 
+/* ===== 最近记录 ===== */
 .record-list {
   display: flex;
   flex-direction: column;
@@ -202,55 +291,61 @@
 }
 
 .record-item {
-  background: #ffffff;
+  background: #fef9f5;
   border-radius: 16rpx;
-  padding: 24rpx;
-  border: 1rpx solid #f2f2f7;
+  padding: 24rpx 28rpx;
+  border: 1rpx solid #f1e4d8;
+  transition: all 0.2s ease;
 }
 
 .record-item:active {
-  opacity: 0.8;
+  opacity: 0.85;
+  background: #fdf5ef;
 }
 
 .record-date {
   font-size: 24rpx;
-  color: #8e8e93;
-  margin-bottom: 16rpx;
+  color: #8f7a70;
+  margin-bottom: 18rpx;
   font-weight: 500;
 }
 
 .record-values {
   display: flex;
-  gap: 20rpx;
+  gap: 16rpx;
   flex-wrap: wrap;
 }
 
 .record-value-item {
   flex: 1;
   min-width: 140rpx;
-  background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
-  border-radius: 12rpx;
-  padding: 16rpx 12rpx;
+  background: linear-gradient(135deg, #fef7f2 0%, #fdf0e4 100%);
+  border-radius: 14rpx;
+  padding: 18rpx 12rpx;
   text-align: center;
+  border: 1rpx solid rgba(201, 123, 77, 0.08);
 }
 
 .value-label {
   font-size: 22rpx;
-  color: #8e8e93;
+  color: #8f7a70;
   margin-bottom: 8rpx;
+  font-weight: 500;
 }
 
 .value-num {
-  font-size: 28rpx;
+  font-size: 30rpx;
   font-weight: 700;
   color: #c97b4d;
+  letter-spacing: -0.2rpx;
 }
 
+/* ===== 健康档案 ===== */
 .archive-card {
-  background: #ffffff;
+  background: #fef9f5;
   border-radius: 16rpx;
-  padding: 16rpx;
-  border: 1rpx solid #f2f2f7;
+  padding: 20rpx;
+  border: 1rpx solid #f1e4d8;
 }
 
 .archive-row {
@@ -265,17 +360,19 @@
 
 .archive-item {
   flex: 1;
-  background: linear-gradient(135deg, #fafbfc 0%, #f5f7fa 100%);
-  border-radius: 12rpx;
-  padding: 20rpx 16rpx;
+  background: linear-gradient(135deg, #fef8f3 0%, #fdf1e6 100%);
+  border-radius: 14rpx;
+  padding: 22rpx 18rpx;
   display: flex;
   align-items: flex-start;
-  gap: 12rpx;
+  gap: 14rpx;
+  border: 1rpx solid rgba(201, 123, 77, 0.06);
 }
 
 .archive-icon {
   font-size: 36rpx;
   flex-shrink: 0;
+  margin-top: 2rpx;
 }
 
 .archive-content {
@@ -285,17 +382,20 @@
 
 .archive-label {
   font-size: 22rpx;
-  color: #8e8e93;
-  margin-bottom: 6rpx;
+  color: #8f7a70;
+  margin-bottom: 8rpx;
+  font-weight: 500;
 }
 
 .archive-value {
-  font-size: 24rpx;
-  color: #1c1c1e;
-  line-height: 1.4;
+  font-size: 26rpx;
+  color: #3a2f2b;
+  line-height: 1.5;
   word-break: break-all;
+  font-weight: 500;
 }
 
+/* ===== 慢性病管理 ===== */
 .disease-list {
   display: flex;
   flex-direction: column;
@@ -303,16 +403,31 @@
 }
 
 .disease-item {
-  background: #f2f2f7;
+  background: #fef9f5;
   border-radius: 16rpx;
   padding: 24rpx;
   display: flex;
   align-items: center;
   gap: 16rpx;
+  border: 1rpx solid #f1e4d8;
+  transition: all 0.2s ease;
+}
+
+.disease-item:active {
+  opacity: 0.85;
+  background: #fdf5ef;
 }
 
 .disease-icon {
   font-size: 40rpx;
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #fef3eb 0%, #fde7d8 100%);
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .disease-info {
@@ -321,29 +436,33 @@
 
 .disease-name {
   font-size: 28rpx;
-  color: #1c1c1e;
+  color: #3a2f2b;
   font-weight: 600;
   margin-bottom: 6rpx;
 }
 
 .disease-date {
   font-size: 24rpx;
-  color: #8e8e93;
+  color: #8f7a70;
 }
 
 .disease-status {
   font-size: 22rpx;
-  color: #8e8e93;
-  background: #e5e5ea;
-  padding: 8rpx 16rpx;
+  color: #8f7a70;
+  background: #fdf2ea;
+  padding: 10rpx 20rpx;
   border-radius: 20rpx;
+  font-weight: 500;
+  flex-shrink: 0;
 }
 
 .disease-status.active {
-  color: #34c759;
-  background: rgba(52, 199, 89, 0.1);
+  color: #c97b4d;
+  background: #fff4ea;
+  border: 1rpx solid rgba(201, 123, 77, 0.15);
 }
 
+/* ===== 空状态 ===== */
 .empty-tip {
   display: flex;
   flex-direction: column;
@@ -354,20 +473,21 @@
 .empty-icon {
   font-size: 80rpx;
   margin-bottom: 16rpx;
-  opacity: 0.5;
+  opacity: 0.45;
 }
 
 .empty-tip text {
   font-size: 26rpx;
-  color: #8e8e93;
+  color: #8f7a70;
   margin-bottom: 8rpx;
 }
 
 .empty-hint {
   font-size: 24rpx;
-  color: #c7c7cc;
+  color: #b29f95;
 }
 
+/* ===== 底部安全区 ===== */
 .bottom-space {
-  height: 40rpx;
+  height: 60rpx;
 }

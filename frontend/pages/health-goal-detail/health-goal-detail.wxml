@@ -1,0 +1,72 @@
+<view class="page-container {{fontSizeClass}}">
+  <view class="header-bar">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-icon">‹</text>
+      <text class="back-text">返回</text>
+    </view>
+    <view class="header-title">健康目标详情</view>
+    <view class="header-placeholder"></view>
+  </view>
+
+  <view class="content" wx:if="{{!loading && goal}}">
+    <view class="detail-card">
+      <view class="goal-header">
+        <text class="goal-emoji">{{goal.goal_type ? '⚖️' : '🎯'}}</text>
+        <view class="goal-title-area">
+          <text class="goal-name">{{goal.goal_name}}</text>
+          <text class="goal-type">{{goal.goal_type === 'weight' ? '体重' : goal.goal_type === 'bp' ? '血压' : goal.goal_type === 'bs' ? '血糖' : goal.goal_type === 'exercise' ? '运动' : '其他'}}</text>
+        </view>
+        <view class="status-badge {{goal.status === 1 ? 'status-completed' : goal.status === 2 ? 'status-cancelled' : 'status-active'}}">
+          <text>{{goal.status === 1 ? '已完成' : goal.status === 2 ? '已取消' : '进行中'}}</text>
+        </view>
+      </view>
+
+      <view class="progress-section">
+        <view class="progress-values">
+          <view class="value-block">
+            <text class="value-label">当前值</text>
+            <text class="value-number current">{{goal.current_value || 0}}{{goal.unit}}</text>
+          </view>
+          <view class="progress-bar-container">
+            <view class="progress-bar">
+              <view class="progress-fill" style="width: {{progressPercent}}%"></view>
+            </view>
+            <text class="progress-text">{{progressPercent}}%</text>
+          </view>
+          <view class="value-block right">
+            <text class="value-label">目标值</text>
+            <text class="value-number target">{{goal.target_value}}{{goal.unit}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="info-section">
+        <view class="info-row">
+          <text class="info-label">开始日期</text>
+          <text class="info-value">{{goal.start_date || '--'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">目标日期</text>
+          <text class="info-value">{{goal.target_date || '--'}}</text>
+        </view>
+        <view class="info-row" wx:if="{{goal.notes}}">
+          <text class="info-label">备注</text>
+          <text class="info-value notes">{{goal.notes}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="action-buttons">
+      <button class="btn-edit" bindtap="editGoal">编辑目标</button>
+      <button class="btn-delete" bindtap="deleteGoal">删除目标</button>
+    </view>
+  </view>
+
+  <view class="loading-container" wx:if="{{loading}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <view class="empty-container" wx:if="{{!loading && !goal}}">
+    <text class="empty-text">目标不存在</text>
+  </view>
+</view>

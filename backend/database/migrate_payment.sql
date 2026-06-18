@@ -1,4 +1,4 @@
-USE health_platform;
+USE _db;
 
 ALTER TABLE service_orders 
 ADD COLUMN pay_status TINYINT DEFAULT 0 COMMENT '支付状态 0未支付 1已支付' AFTER status,

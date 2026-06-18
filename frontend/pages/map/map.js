@@ -1,6 +1,21 @@
 const app = getApp();
 const pageBase = require('../../utils/pageBase');
 
+const HOT_CITIES = ['北京', '上海', '广州', '深圳', '成都', '杭州', '武汉', '南京', '重庆', '天津'];
+
+const CITY_COORDS = {
+  '北京': [116.407, 39.904],
+  '上海': [121.474, 31.230],
+  '广州': [113.264, 23.129],
+  '深圳': [114.058, 22.543],
+  '成都': [104.066, 30.573],
+  '杭州': [120.155, 30.274],
+  '武汉': [114.305, 30.593],
+  '南京': [118.797, 32.061],
+  '重庆': [106.551, 29.563],
+  '天津': [117.190, 39.125]
+};
+
 Page({
   data: {
     fontSizeClass: '',
@@ -9,6 +24,11 @@ Page({
     scale: 15,
     markers: [],
     searchText: '',
+    areaText: '',
+    currentCity: '北京',
+    showCityPanel: false,
+    hotCities: HOT_CITIES,
+    listExpanded: true,
     currentFilter: 'all',
     selectedPOI: null,
     poiList: [],
@@ -18,7 +38,7 @@ Page({
   onLoad() {
     this.applyFontSize();
     this.checkMapKey();
-    this.getMyLocation();
+    this.searchNearby();
   },
 
   onShow() {
@@ -32,276 +52,96 @@ Page({
   checkMapKey() {
     const cfg = app.globalData.config || {};
     const mapKey = cfg?.map?.tencentMapKey || app.globalData.tencentMapKey;
-    if (!mapKey || mapKey === 'YOUR_TENCENT_MAP_KEY') {
-      console.log('未配置腾讯地图 Key，使用模拟数据');
-      this.setData({ useMockData: true });
-    } else {
-      this.setData({ useMockData: false });
-    }
+    this.setData({ useMockData: !mapKey || mapKey === 'YOUR_TENCENT_MAP_KEY' });
   },
 
-  getMyLocation() {
-    wx.showLoading({ title: '定位中...' });
-    
-    console.log('开始获取位置...');
-    
-    wx.getLocation({
-      type: 'gcj02',
-      altitude: false,
-      isHighAccuracy: false,
-      success: (res) => {
-        console.log('获取位置成功:', res);
-        this.setData({
-          longitude: res.longitude,
-          latitude: res.latitude
-        });
-        wx.hideLoading();
-        this.searchNearby();
-      },
-      fail: (err) => {
-        console.error('获取位置失败:', err);
-        wx.hideLoading();
-        
-        wx.showModal({
-          title: '定位失败',
-          content: '无法获取您的位置，请检查位置权限设置',
-          showCancel: false,
-          confirmText: '确定',
-          success: () => {
+  goBack() {
+    wx.navigateBack({ delta: 1 });
+  },
+
+  /* ---- 城市切换 ---- */
+  showCityInput() {
+    this.setData({ showCityPanel: true, selectedPOI: null });
+  },
+
+  hideCityInput() {
+    this.setData({ showCityPanel: false, areaText: '' });
+  },
+
+  quickCity(e) {
+    const city = e.currentTarget.dataset.city;
+    this.setData({ areaText: city });
+    this.doChangeArea(city);
+  },
+
+  onAreaInput(e) {
+    this.setData({ areaText: e.detail.value });
+  },
+
+  changeArea() {
+    const area = this.data.areaText.trim();
+    if (!area) return;
+    this.doChangeArea(area);
+  },
+
+  doChangeArea(area) {
+    wx.showLoading({ title: '切换中...' });
+    const mapKey = app.globalData.config?.map?.tencentMapKey || app.globalData.tencentMapKey;
+
+    if (mapKey && mapKey !== 'YOUR_TENCENT_MAP_KEY') {
+      wx.request({
+        url: 'https://apis.map.qq.com/ws/geocoder/v1/',
+        data: { address: area, key: mapKey },
+        success: (res) => {
+          wx.hideLoading();
+          if (res.data.status === 0 && res.data.result) {
+            const loc = res.data.result.location;
+            this.setData({
+              longitude: loc.lng,
+              latitude: loc.lat,
+              scale: 14,
+              currentCity: area,
+              showCityPanel: false,
+              areaText: '',
+              selectedPOI: null
+            });
             this.searchNearby();
+          } else {
+            wx.showToast({ title: '未找到该地区', icon: 'none' });
           }
-        });
-      }
-    });
-  },
-
-  goToMyLocation() {
-    this.getMyLocation();
-  },
-
-  searchNearby() {
-    if (this.data.useMockData) {
-      const mockPOIs = this.generateMockPOIs();
-      this.updateMarkersAndList(mockPOIs);
-      return;
-    }
-
-    this.searchNearbyFromTencent();
-  },
-
-  searchNearbyFromTencent() {
-    const { latitude, longitude, currentFilter } = this.data;
-    const keyword = this.getFilterKeyword(currentFilter);
-    
-    wx.showLoading({ title: '搜索中...' });
-
-    wx.request({
-      url: 'https://apis.map.qq.com/ws/place/v1/search',
-      data: {
-        key: app.globalData.tencentMapKey,
-        keyword: keyword,
-        boundary: `nearby(${latitude},${longitude},2000)`,
-        page_size: 20
-      },
-      success: (res) => {
-        wx.hideLoading();
-        if (res.data.status === 0) {
-          const pois = this.convertTencentPOIs(res.data.data);
-          this.updateMarkersAndList(pois);
-        } else {
-          console.error('腾讯地图搜索失败:', res.data);
-          wx.showToast({
-            title: '搜索失败，使用模拟数据',
-            icon: 'none'
-          });
-          const mockPOIs = this.generateMockPOIs();
-          this.updateMarkersAndList(mockPOIs);
+        },
+        fail: () => {
+          wx.hideLoading();
+          wx.showToast({ title: '网络错误', icon: 'none' });
         }
-      },
-      fail: (err) => {
-        wx.hideLoading();
-        console.error('请求失败:', err);
-        wx.showToast({
-          title: '网络错误，使用模拟数据',
-          icon: 'none'
-        });
-        const mockPOIs = this.generateMockPOIs();
-        this.updateMarkersAndList(mockPOIs);
-      }
-    });
-  },
-
-  getFilterKeyword(filter) {
-    const keywords = {
-      'all': '医院,诊所,疗养院',
-      'hospital': '医院',
-      'clinic': '诊所',
-      'nursing': '疗养院,养老院'
-    };
-    return keywords[filter] || '医院';
-  },
-
-  convertTencentPOIs(tencentData) {
-    const typeMap = {
-      '医院': 'hospital',
-      '诊所': 'clinic',
-      '卫生院': 'clinic',
-      '疗养院': 'nursing',
-      '养老院': 'nursing'
-    };
-
-    const iconMap = {
-      'hospital': '/assets/icons/health-checkup.png',
-      'clinic': '/assets/icons/health.png',
-      'nursing': '/assets/icons/home-nursing.png'
-    };
-
-    return tencentData.map((item, index) => {
-      let type = 'hospital';
-      for (const [key, value] of Object.entries(typeMap)) {
-        if (item.title.includes(key) || (item.category && item.category.includes(key))) {
-          type = value;
+      });
+    } else {
+      wx.hideLoading();
+      let matched = false;
+      for (const [city, coords] of Object.entries(CITY_COORDS)) {
+        if (area.includes(city)) {
+          this.setData({
+            longitude: coords[0],
+            latitude: coords[1],
+            scale: 14,
+            currentCity: city,
+            showCityPanel: false,
+            areaText: '',
+            selectedPOI: null
+          });
+          matched = true;
           break;
         }
       }
-
-      return {
-        id: `poi_${index}`,
-        title: item.title,
-        type: type,
-        typeIcon: iconMap[type],
-        address: item.address || '',
-        longitude: item.location.lng,
-        latitude: item.location.lat,
-        distance: item._distance ? `${(item._distance / 1000).toFixed(1)}km` : '',
-        phone: item.tel || ''
-      };
-    });
-  },
-
-  generateMockPOIs() {
-    const baseLat = this.data.latitude;
-    const baseLng = this.data.longitude;
-    
-    const types = [
-      { type: 'hospital', name: '医院', icon: '/assets/icons/health-checkup.png' },
-      { type: 'clinic', name: '诊所', icon: '/assets/icons/health.png' },
-      { type: 'nursing', name: '疗养院', icon: '/assets/icons/home-nursing.png' }
-    ];
-
-    const hospitals = [
-      '社区医院',
-      '第一人民医院',
-      '中心医院',
-      '中医医院',
-      '康复医院'
-    ];
-
-    const clinics = [
-      '社区卫生服务中心',
-      '康健诊所',
-      '仁和诊所',
-      '便民诊所',
-      '健康诊所'
-    ];
-
-    const nursings = [
-      '青松康复护理院',
-      '爱晚亭养老院',
-      '康乐疗养院',
-      '幸福之家养老院',
-      '温馨养老院'
-    ];
-
-    const pois = [];
-    
-    hospitals.forEach((name, index) => {
-      pois.push({
-        id: `hospital_${index}`,
-        title: name,
-        type: 'hospital',
-        typeIcon: '/assets/icons/health-checkup.png',
-        address: `附近街道${index + 1}号`,
-        longitude: baseLng + (Math.random() - 0.5) * 0.02,
-        latitude: baseLat + (Math.random() - 0.5) * 0.02,
-        distance: `${Math.floor(Math.random() * 3 + 0.5)}km`,
-        phone: '010-' + Math.floor(Math.random() * 90000000 + 10000000)
-      });
-    });
-
-    clinics.forEach((name, index) => {
-      pois.push({
-        id: `clinic_${index}`,
-        title: name,
-        type: 'clinic',
-        typeIcon: '/assets/icons/health.png',
-        address: `附近小区${index + 1}号`,
-        longitude: baseLng + (Math.random() - 0.5) * 0.02,
-        latitude: baseLat + (Math.random() - 0.5) * 0.02,
-        distance: `${Math.floor(Math.random() * 2 + 0.3)}km`,
-        phone: '010-' + Math.floor(Math.random() * 90000000 + 10000000)
-      });
-    });
-
-    nursings.forEach((name, index) => {
-      pois.push({
-        id: `nursing_${index}`,
-        title: name,
-        type: 'nursing',
-        typeIcon: '/assets/icons/home-nursing.png',
-        address: `附近区域${index + 1}号`,
-        longitude: baseLng + (Math.random() - 0.5) * 0.02,
-        latitude: baseLat + (Math.random() - 0.5) * 0.02,
-        distance: `${Math.floor(Math.random() * 5 + 1)}km`,
-        phone: '010-' + Math.floor(Math.random() * 90000000 + 10000000)
-      });
-    });
-
-    return pois;
-  },
-
-  updateMarkersAndList(pois) {
-    const filter = this.data.currentFilter;
-    let filteredPOIs = pois;
-    
-    if (filter !== 'all') {
-      filteredPOIs = pois.filter(poi => poi.type === filter);
+      if (!matched) {
+        wx.showToast({ title: '请输入具体城市名', icon: 'none' });
+        return;
+      }
+      this.searchNearby();
     }
-
-    const markers = filteredPOIs.map((poi, index) => ({
-      id: index + 1,
-      longitude: poi.longitude,
-      latitude: poi.latitude,
-      iconPath: this.getMarkerIcon(poi.type),
-      width: 40,
-      height: 40,
-      callout: {
-        content: poi.title,
-        color: '#333333',
-        fontSize: 12,
-        borderRadius: 4,
-        bgColor: '#ffffff',
-        padding: 6,
-        display: 'ALWAYS'
-      },
-      poiData: poi
-    }));
-
-    this.setData({
-      markers,
-      poiList: filteredPOIs
-    });
   },
 
-  getMarkerIcon(type) {
-    const icons = {
-      hospital: '/assets/icons/hospital-marker.png',
-      clinic: '/assets/icons/clinic-marker.png',
-      nursing: '/assets/icons/nursing-marker.png'
-    };
-    return icons[type] || '/assets/icons/default-marker.png';
-  },
-
+  /* ---- 搜索 ---- */
   onSearchInput(e) {
     this.setData({ searchText: e.detail.value });
   },
@@ -312,54 +152,13 @@ Page({
       this.searchNearby();
       return;
     }
-
     if (this.data.useMockData) {
-      const allPOIs = this.generateMockPOIs();
-      const filteredPOIs = allPOIs.filter(poi => 
-        poi.title.includes(text) || poi.address.includes(text)
-      );
-      this.updateMarkersAndList(filteredPOIs);
-      return;
+      const all = this.generateMockPOIs();
+      const filtered = all.filter(p => p.title.includes(text) || p.address.includes(text));
+      this.updateMarkersAndList(filtered);
+    } else {
+      this.searchFromTencent(text);
     }
-
-    this.searchFromTencent(text);
-  },
-
-  searchFromTencent(keyword) {
-    const { latitude, longitude } = this.data;
-    
-    wx.showLoading({ title: '搜索中...' });
-
-    wx.request({
-      url: 'https://apis.map.qq.com/ws/place/v1/search',
-      data: {
-        key: app.globalData.tencentMapKey,
-        keyword: keyword,
-        boundary: `nearby(${latitude},${longitude},5000)`,
-        page_size: 20
-      },
-      success: (res) => {
-        wx.hideLoading();
-        if (res.data.status === 0) {
-          const pois = this.convertTencentPOIs(res.data.data);
-          this.updateMarkersAndList(pois);
-        } else {
-          console.error('腾讯地图搜索失败:', res.data);
-          wx.showToast({
-            title: '搜索失败',
-            icon: 'none'
-          });
-        }
-      },
-      fail: (err) => {
-        wx.hideLoading();
-        console.error('请求失败:', err);
-        wx.showToast({
-          title: '网络错误',
-          icon: 'none'
-        });
-      }
-    });
   },
 
   clearSearch() {
@@ -367,23 +166,187 @@ Page({
     this.searchNearby();
   },
 
+  /* ---- 筛选 ---- */
   setFilter(e) {
     const filter = e.currentTarget.dataset.filter;
     this.setData({ currentFilter: filter });
     this.searchNearby();
   },
 
-  onMarkerTap(e) {
-    const markerId = e.detail.markerId;
-    const marker = this.data.markers.find(m => m.id === markerId);
-    if (marker && marker.poiData) {
-      this.selectPOI({ currentTarget: { dataset: { poi: marker.poiData } } });
+  /* ---- 周边搜索 ---- */
+  searchNearby() {
+    if (this.data.useMockData) {
+      this.updateMarkersAndList(this.generateMockPOIs());
+      return;
     }
+    this.searchNearbyFromTencent();
   },
 
-  onRegionChange(e) {
-    if (e.type === 'end') {
-      console.log('地图区域变化:', e);
+  searchNearbyFromTencent() {
+    const { latitude, longitude, currentFilter } = this.data;
+    const keyword = this.getFilterKeyword(currentFilter);
+    wx.showLoading({ title: '搜索中...' });
+    wx.request({
+      url: 'https://apis.map.qq.com/ws/place/v1/search',
+      data: {
+        key: app.globalData.config?.map?.tencentMapKey || app.globalData.tencentMapKey,
+        keyword,
+        boundary: `nearby(${latitude},${longitude},2000)`,
+        page_size: 20
+      },
+      success: (res) => {
+        wx.hideLoading();
+        if (res.data.status === 0) {
+          this.updateMarkersAndList(this.convertTencentPOIs(res.data.data));
+        } else {
+          this.updateMarkersAndList(this.generateMockPOIs());
+        }
+      },
+      fail: () => {
+        wx.hideLoading();
+        this.updateMarkersAndList(this.generateMockPOIs());
+      }
+    });
+  },
+
+  searchFromTencent(keyword) {
+    const { latitude, longitude } = this.data;
+    wx.showLoading({ title: '搜索中...' });
+    wx.request({
+      url: 'https://apis.map.qq.com/ws/place/v1/search',
+      data: {
+        key: app.globalData.config?.map?.tencentMapKey || app.globalData.tencentMapKey,
+        keyword,
+        boundary: `nearby(${latitude},${longitude},5000)`,
+        page_size: 20
+      },
+      success: (res) => {
+        wx.hideLoading();
+        if (res.data.status === 0) {
+          this.updateMarkersAndList(this.convertTencentPOIs(res.data.data));
+        } else {
+          wx.showToast({ title: '未找到结果', icon: 'none' });
+        }
+      },
+      fail: () => {
+        wx.hideLoading();
+        wx.showToast({ title: '网络错误', icon: 'none' });
+      }
+    });
+  },
+
+  /* ---- POI 数据 ---- */
+  getFilterKeyword(filter) {
+    const map = {
+      all: '医院,诊所,疗养院',
+      hospital: '医院',
+      clinic: '诊所',
+      nursing: '疗养院,养老院'
+    };
+    return map[filter] || '医院';
+  },
+
+  convertTencentPOIs(tencentData) {
+    const typeMap = { '医院': 'hospital', '诊所': 'clinic', '卫生院': 'clinic', '疗养院': 'nursing', '养老院': 'nursing' };
+    const labelMap = { hospital: '医院', clinic: '诊所', nursing: '疗养院' };
+
+    return tencentData.map((item, i) => {
+      let type = 'hospital';
+      for (const [k, v] of Object.entries(typeMap)) {
+        if (item.title.includes(k) || (item.category && item.category.includes(k))) {
+          type = v;
+          break;
+        }
+      }
+      return {
+        id: `poi_${i}`,
+        title: item.title,
+        type,
+        typeLabel: labelMap[type] || '医院',
+        address: item.address || '',
+        longitude: item.location.lng,
+        latitude: item.location.lat,
+        distance: item._distance ? `${(item._distance / 1000).toFixed(1)}km` : '',
+        phone: item.tel || ''
+      };
+    });
+  },
+
+  generateMockPOIs() {
+    const base = { lat: this.data.latitude, lng: this.data.longitude };
+    const hospitals = ['社区医院', '第一人民医院', '中心医院', '中医医院', '康复医院'];
+    const clinics = ['社区卫生服务中心', '康健诊所', '仁和诊所', '便民诊所', '健康诊所'];
+    const nursings = ['青松康复护理院', '爱晚亭养老院', '康乐疗养院', '幸福之家养老院', '温馨养老院'];
+
+    const pois = [];
+    const jitter = () => (Math.random() - 0.5) * 0.02;
+
+    hospitals.forEach((name, i) => {
+      pois.push({
+        id: `h_${i}`, title: name, type: 'hospital', typeLabel: '医院',
+        address: `街道${i + 1}号`,
+        longitude: base.lng + jitter(), latitude: base.lat + jitter(),
+        distance: `${(Math.random() * 2.5 + 0.5).toFixed(1)}km`,
+        phone: '010-' + Math.floor(Math.random() * 90000000 + 10000000)
+      });
+    });
+    clinics.forEach((name, i) => {
+      pois.push({
+        id: `c_${i}`, title: name, type: 'clinic', typeLabel: '诊所',
+        address: `小区${i + 1}号`,
+        longitude: base.lng + jitter(), latitude: base.lat + jitter(),
+        distance: `${(Math.random() * 1.5 + 0.3).toFixed(1)}km`,
+        phone: '010-' + Math.floor(Math.random() * 90000000 + 10000000)
+      });
+    });
+    nursings.forEach((name, i) => {
+      pois.push({
+        id: `n_${i}`, title: name, type: 'nursing', typeLabel: '疗养院',
+        address: `区域${i + 1}号`,
+        longitude: base.lng + jitter(), latitude: base.lat + jitter(),
+        distance: `${(Math.random() * 4 + 1).toFixed(1)}km`,
+        phone: '010-' + Math.floor(Math.random() * 90000000 + 10000000)
+      });
+    });
+    return pois;
+  },
+
+  updateMarkersAndList(pois) {
+    const filter = this.data.currentFilter;
+    let filtered = filter === 'all' ? pois : pois.filter(p => p.type === filter);
+
+    const markers = filtered.map((poi, i) => ({
+      id: i + 1,
+      longitude: poi.longitude,
+      latitude: poi.latitude,
+      iconPath: this.getMarkerIcon(poi.type),
+      width: 36,
+      height: 36,
+      callout: {
+        content: poi.title,
+        color: '#333333',
+        fontSize: 13,
+        borderRadius: 8,
+        bgColor: '#ffffff',
+        padding: 8,
+        display: 'BYCLICK'
+      },
+      poiData: poi
+    }));
+
+    this.setData({ markers, poiList: filtered });
+  },
+
+  getMarkerIcon(type) {
+    const icons = { hospital: '/assets/icons/hospital-marker.png', clinic: '/assets/icons/clinic-marker.png', nursing: '/assets/icons/nursing-marker.png' };
+    return icons[type] || '/assets/icons/default-marker.png';
+  },
+
+  /* ---- 交互 ---- */
+  onMarkerTap(e) {
+    const m = this.data.markers.find(mm => mm.id === e.detail.markerId);
+    if (m && m.poiData) {
+      this.selectPOI({ currentTarget: { dataset: { poi: m.poiData } } });
     }
   },
 
@@ -393,7 +356,8 @@ Page({
       selectedPOI: poi,
       longitude: poi.longitude,
       latitude: poi.latitude,
-      scale: 17
+      scale: 17,
+      showCityPanel: false
     });
   },
 
@@ -404,7 +368,6 @@ Page({
   openNavigation() {
     const poi = this.data.selectedPOI;
     if (!poi) return;
-
     wx.openLocation({
       latitude: poi.latitude,
       longitude: poi.longitude,
@@ -417,9 +380,14 @@ Page({
   makePhoneCall() {
     const poi = this.data.selectedPOI;
     if (!poi || !poi.phone) return;
+    wx.makePhoneCall({ phoneNumber: poi.phone });
+  },
 
-    wx.makePhoneCall({
-      phoneNumber: poi.phone
-    });
+  toggleListExpand() {
+    this.setData({ listExpanded: !this.data.listExpanded });
+  },
+
+  onRegionChange(e) {
+    // 地图区域变化
   }
 });

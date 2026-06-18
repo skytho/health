@@ -25,7 +25,7 @@ NODE_ENV=production
 # 数据库配置（云数据库）
 DB_HOST=你的云数据库地址
 DB_PORT=3306
-DB_NAME=health_platform
+DB_NAME=
 DB_USER=root
 DB_PASSWORD=你的云数据库密码
 
@@ -86,7 +86,7 @@ AI_MODEL=glm-4-flash
 #### 3.1 打开项目
 
 1. 打开微信开发者工具
-2. 导入项目，选择 `health-platform/frontend` 目录
+2. 导入项目，选择 `/frontend` 目录
 
 #### 3.2 打开云开发控制台
 
@@ -98,7 +98,7 @@ AI_MODEL=glm-4-flash
 1. 点击「新建」→「新建服务」
 2. 服务名称：`express-ddu6`（或您喜欢的名字）
 3. 上传方式：选择「本地文件夹」
-4. 选择文件夹：`health-platform/backend`
+4. 选择文件夹：`/backend`
 5. 端口：`3000`
 6. 点击「确定」开始部署
 
@@ -113,7 +113,7 @@ PORT=3000
 NODE_ENV=production
 DB_HOST=你的云数据库地址
 DB_PORT=3306
-DB_NAME=health_platform
+DB_NAME=
 DB_USER=root
 DB_PASSWORD=你的云数据库密码
 JWT_SECRET=YOUR_JWT_SECRET
@@ -153,7 +153,7 @@ tcb login
 #### 3.3 部署
 
 ```bash
-cd health-platform/backend
+cd /backend
 tcb hosting deploy -e prod-5g3fzwbg1c0d9bfd
 ```
 

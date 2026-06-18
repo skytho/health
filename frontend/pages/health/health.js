@@ -11,17 +11,26 @@ Page({
       bp: '--/--',
       bs: '--',
       hr: '--'
-    }
+    },
+    userName: ''
   },
 
   onLoad() {
+    this.loadUserName();
     this.checkLogin();
     this.applyFontSize();
   },
 
   onShow() {
+    this.loadUserName();
     this.checkLogin();
     this.applyFontSize();
+  },
+
+  loadUserName() {
+    const userInfo = wx.getStorageSync('userInfo');
+    const userName = (userInfo && userInfo.nickname) ? userInfo.nickname : '';
+    this.setData({ userName });
   },
 
   applyFontSize() {

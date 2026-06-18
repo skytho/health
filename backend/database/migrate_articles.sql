@@ -1,4 +1,4 @@
-USE health_platform;
+USE _db;
 
 CREATE TABLE IF NOT EXISTS articles (
   id INT PRIMARY KEY AUTO_INCREMENT,

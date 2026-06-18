@@ -21,7 +21,6 @@
     </view>
 
     <view wx:if="{{orders.length === 0 && !loading}}" class="empty">
-      <view class="empty-icon"></view>
       <view class="empty-text">暂无订单</view>
       <view class="empty-desc">快去预约服务吧</view>
       <view class="empty-btn" bindtap="goToService">去预约</view>

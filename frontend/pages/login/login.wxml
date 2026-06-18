@@ -1,53 +1,71 @@
-<view class="container {{fontSizeClass}}">
-  <view class="login-content">
-    <view class="logo-section">
-      <view class="logo">
-        <image src="/assets/icons/health.png" class="logo-image" mode="aspectFit"></image>
+<view class="page {{fontSizeClass}}">
+  <!-- Hero -->
+  <view class="hero">
+    <view class="hero-glow"></view>
+    <view class="hero-content">
+      <view class="app-icon">
+        <image src="/assets/icons/health.png" class="app-icon-img" mode="aspectFit"></image>
       </view>
-      <view class="title">智慧康养平台</view>
-      <view class="subtitle">健康管理，贴心守护</view>
+      <view class="app-name"></view>
+      <view class="app-tagline">健康管理，贴心守护</view>
     </view>
+  </view>
 
-    <view class="wechat-login-section">
-      <view class="form-section">
-        <button 
-          class="avatar-btn" 
-          open-type="chooseAvatar" 
-          bindchooseavatar="onChooseAvatar"
-        >
+  <!-- 表单 -->
+  <view class="body">
+    <view class="card">
+
+      <!-- 头像 -->
+      <button
+        class="avatar-btn"
+        open-type="chooseAvatar"
+        bindchooseavatar="onChooseAvatar"
+      >
+        <view class="avatar-ring {{avatarUrl ? 'has-avatar' : ''}}">
           <image wx:if="{{avatarUrl}}" src="{{avatarUrl}}" class="avatar-img"></image>
-          <view wx:else class="avatar-placeholder">
-            <text class="placeholder-text">点击选择头像</text>
+          <view wx:else class="avatar-empty">
+            <text class="avatar-camera-icon">📷</text>
           </view>
-        </button>
-        
-        <view class="nickname-section">
-          <input 
-            class="nickname-input" 
-            type="nickname" 
-            placeholder="请输入昵称" 
-            placeholder-class="input-placeholder"
-            value="{{nickname}}"
-            bindinput="onNicknameInput"
-          />
         </view>
+        <view class="avatar-label">
+          {{avatarUrl ? '更换头像' : '设置头像'}}
+        </view>
+      </button>
+
+      <!-- 昵称 -->
+      <view class="input-group">
+        <view class="input-label">昵称</view>
+        <input
+          class="input"
+          type="nickname"
+          placeholder="请输入昵称"
+          placeholder-class="input-ph"
+          value="{{nickname}}"
+          bindinput="onNicknameInput"
+        />
       </view>
-      
-      <button 
-        class="wechat-login-btn" 
+
+      <!-- 登录按钮 -->
+      <button
+        class="btn"
         bindtap="onWechatLogin"
         disabled="{{loading || !nickname || !avatarUrl}}"
       >
-        <text class="wechat-icon">✓</text>
-        <text>{{loading ? '登录中...' : '微信一键登录'}}</text>
+        <text wx:if="{{!loading}}">微信一键登录</text>
+        <text wx:else>登录中…</text>
       </button>
+
+      <!-- 协议 -->
+      <view class="legal">
+        <text class="legal-text">登录即表示同意</text>
+        <text class="legal-link" bindtap="showAgreement">《用户协议》</text>
+        <text class="legal-text">和</text>
+        <text class="legal-link" bindtap="showPrivacy">《隐私政策》</text>
+      </view>
     </view>
 
-    <view class="tips">
-      <text>登录即表示同意</text>
-      <text class="link" bindtap="showAgreement">《用户协议》</text>
-      <text>和</text>
-      <text class="link" bindtap="showPrivacy">《隐私政策》</text>
+    <view class="footer">
+      <text class="footer-text">授权微信信息即可开始使用</text>
     </view>
   </view>
 </view>

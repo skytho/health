@@ -159,19 +159,10 @@ Page({
         } else if (res.tapIndex === 1) {
           wx.makePhoneCall({ phoneNumber: '120' });
         } else if (res.tapIndex === 2) {
-          wx.getLocation({
-            type: 'gcj02',
-            success: (loc) => {
-              const text = `我在这里：${loc.latitude},${loc.longitude}`;
-              wx.setClipboardData({
-                data: text,
-                success: () => {
-                  wx.showToast({ title: '已复制位置', icon: 'success' });
-                }
-              });
-            },
-            fail: () => {
-              wx.showToast({ title: '获取位置失败', icon: 'none' });
+          wx.setClipboardData({
+            data: '需要帮助，请尽快联系我',
+            success: () => {
+              wx.showToast({ title: '已复制求助信息', icon: 'success' });
             }
           });
         }

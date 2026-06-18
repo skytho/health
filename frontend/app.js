@@ -70,18 +70,13 @@ App({
             reject(res);
             return;
           }
-          
-          if (res.statusCode === 200 && res.data && res.data.success) {
-            resolve(res.data);
-          } else if (res.statusCode !== 200) {
-            wx.showToast({
-              title: `请求失败 (${res.statusCode})`,
-              icon: 'none'
-            });
-            reject(res);
+
+          // 2xx 都视为成功（部分 POST 返回 201/204 可能无 body）
+          if (res.statusCode >= 200 && res.statusCode < 300) {
+            resolve(res.data || {});
           } else {
             wx.showToast({
-              title: res.data?.message || '请求失败',
+              title: `请求失败 (${res.statusCode})`,
               icon: 'none'
             });
             reject(res);

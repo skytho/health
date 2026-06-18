@@ -1,0 +1,126 @@
+<view class="page-container {{fontSizeClass}}">
+  <view class="header-bar">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-icon">‹</text>
+      <text class="back-text">返回</text>
+    </view>
+    <view class="header-title">体检记录详情</view>
+    <view class="header-placeholder"></view>
+  </view>
+
+  <view class="content" wx:if="{{!loading && record}}">
+    <view class="detail-card">
+      <view class="card-header">
+        <text class="record-time">{{record.checkup_date}}</text>
+      </view>
+
+      <view class="meta-row" wx:if="{{record.hospital || record.checkup_type}}">
+        <text class="meta-tag" wx:if="{{record.checkup_type}}">{{record.checkup_type}}</text>
+        <text class="meta-text" wx:if="{{record.hospital}}">{{record.hospital}}</text>
+      </view>
+
+      <view class="section">
+        <text class="section-title">基本测量</text>
+        <view class="info-grid">
+          <view class="info-item" wx:if="{{record.height}}">
+            <text class="info-label">身高</text>
+            <text class="info-value">{{record.height}} cm</text>
+          </view>
+          <view class="info-item" wx:if="{{record.weight}}">
+            <text class="info-label">体重</text>
+            <text class="info-value">{{record.weight}} kg</text>
+          </view>
+          <view class="info-item" wx:if="{{record.bmi}}">
+            <text class="info-label">BMI</text>
+            <text class="info-value">{{record.bmi}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="section" wx:if="{{record.blood_pressure_systolic || record.blood_pressure_diastolic || record.blood_sugar || record.heart_rate}}">
+        <text class="section-title">体征指标</text>
+        <view class="info-grid">
+          <view class="info-item" wx:if="{{record.blood_pressure_systolic || record.blood_pressure_diastolic}}">
+            <text class="info-label">血压</text>
+            <text class="info-value">{{record.blood_pressure_systolic || '--'}} / {{record.blood_pressure_diastolic || '--'}} mmHg</text>
+          </view>
+          <view class="info-item" wx:if="{{record.blood_sugar}}">
+            <text class="info-label">血糖</text>
+            <text class="info-value">{{record.blood_sugar}} mmol/L</text>
+          </view>
+          <view class="info-item" wx:if="{{record.heart_rate}}">
+            <text class="info-label">心率</text>
+            <text class="info-value">{{record.heart_rate}} 次/分</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="section" wx:if="{{record.cholesterol_total || record.triglycerides || record.hdl || record.ldl}}">
+        <text class="section-title">血脂检查</text>
+        <view class="info-grid">
+          <view class="info-item" wx:if="{{record.cholesterol_total}}">
+            <text class="info-label">总胆固醇</text>
+            <text class="info-value">{{record.cholesterol_total}} mmol/L</text>
+          </view>
+          <view class="info-item" wx:if="{{record.triglycerides}}">
+            <text class="info-label">甘油三酯</text>
+            <text class="info-value">{{record.triglycerides}} mmol/L</text>
+          </view>
+          <view class="info-item" wx:if="{{record.hdl}}">
+            <text class="info-label">高密度脂蛋白</text>
+            <text class="info-value">{{record.hdl}} mmol/L</text>
+          </view>
+          <view class="info-item" wx:if="{{record.ldl}}">
+            <text class="info-label">低密度脂蛋白</text>
+            <text class="info-value">{{record.ldl}} mmol/L</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="section" wx:if="{{record.vision_left || record.vision_right || record.hearing_left || record.hearing_right}}">
+        <text class="section-title">视力/听力</text>
+        <view class="info-grid">
+          <view class="info-item" wx:if="{{record.vision_left !== null && record.vision_left !== undefined}}">
+            <text class="info-label">左眼视力</text>
+            <text class="info-value">{{record.vision_left}}</text>
+          </view>
+          <view class="info-item" wx:if="{{record.vision_right !== null && record.vision_right !== undefined}}">
+            <text class="info-label">右眼视力</text>
+            <text class="info-value">{{record.vision_right}}</text>
+          </view>
+          <view class="info-item" wx:if="{{record.hearing_left}}">
+            <text class="info-label">左耳听力</text>
+            <text class="info-value">{{record.hearing_left}}</text>
+          </view>
+          <view class="info-item" wx:if="{{record.hearing_right}}">
+            <text class="info-label">右耳听力</text>
+            <text class="info-value">{{record.hearing_right}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="notes-section" wx:if="{{record.notes}}">
+        <text class="section-title">备注</text>
+        <text class="notes-text">{{record.notes}}</text>
+      </view>
+
+      <view class="report-section" wx:if="{{record.report_image}}">
+        <text class="section-title">体检报告</text>
+        <image class="report-image" src="{{record.report_image}}" mode="widthFix" bindtap="previewImage"></image>
+      </view>
+    </view>
+
+    <view class="action-buttons">
+      <button class="btn-edit" bindtap="editRecord">编辑记录</button>
+      <button class="btn-delete" bindtap="deleteRecord">删除记录</button>
+    </view>
+  </view>
+
+  <view class="loading-container" wx:if="{{loading}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <view class="empty-container" wx:if="{{!loading && !record}}">
+    <text class="empty-text">记录不存在</text>
+  </view>
+</view>

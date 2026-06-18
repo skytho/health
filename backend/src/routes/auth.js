@@ -9,11 +9,11 @@ router.post('/wechat-login', async (req, res) => {
     const { code, userInfo } = req.body;
 
     if (!code) {
-      return res.json(Response.error('缺少登录凭证', 400));
+      return res.status(400).json(Response.error('缺少登录凭证', 400));
     }
 
     let openid;
-    
+
     if (code.startsWith('dev_') || code.startsWith('test_')) {
       openid = 'dev_openid_' + Date.now();
       console.log('开发环境模拟登录，openid:', openid);
@@ -40,12 +40,12 @@ router.post('/wechat-login', async (req, res) => {
     } else {
       const nickname = userInfo?.nickName;
       const avatar = userInfo?.avatarUrl;
-      
+
       if (nickname || avatar) {
         const updateData = {};
         if (nickname) updateData.nickname = nickname;
         if (avatar) updateData.avatar = avatar;
-        
+
         await userService.updateUser(user.id, updateData);
         user = await userService.getUserById(user.id);
       }
@@ -75,7 +75,7 @@ router.post('/wechat-login', async (req, res) => {
     }));
   } catch (error) {
     console.error('微信登录错误:', error);
-    res.json(Response.error('登录失败：' + error.message, 500));
+    res.status(500).json(Response.error('登录失败：' + error.message, 500));
   }
 });
 
@@ -84,24 +84,24 @@ router.post('/login', async (req, res) => {
     const { username, password } = req.body;
 
     if (!username || !password) {
-      return res.json(Response.error('请输入用户名和密码', 400));
+      return res.status(400).json(Response.error('请输入用户名和密码', 400));
     }
 
     const user = await userService.getUserByUsername(username);
 
     if (!user) {
-      return res.json(Response.error('用户不存在', 401));
+      return res.status(401).json(Response.error('用户不存在', 401));
     }
 
     const bcrypt = require('bcryptjs');
     const isMatch = await bcrypt.compare(password, user.password);
 
     if (!isMatch) {
-      return res.json(Response.error('密码错误', 401));
+      return res.status(401).json(Response.error('密码错误', 401));
     }
 
     if (user.status === 0) {
-      return res.json(Response.error('账户已被禁用', 403));
+      return res.status(403).json(Response.error('账户已被禁用', 403));
     }
 
     await userService.updateLastLoginTime(user.id);
@@ -126,7 +126,7 @@ router.post('/login', async (req, res) => {
     }));
   } catch (error) {
     console.error('登录错误:', error);
-    res.json(Response.error('登录失败', 500));
+    res.status(500).json(Response.error('登录失败', 500));
   }
 });
 

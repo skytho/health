@@ -1,11 +1,13 @@
 const axios = require('axios');
 const https = require('https');
 const pool = require('../config/database');
+const logger = require('../utils/logger');
 require('dotenv').config();
 
 const aiApiKey = process.env.AI_API_KEY;
 const aiBaseUrl = process.env.AI_BASE_URL || 'https://open.bigmodel.cn';
 const aiModel = process.env.AI_MODEL || 'glm-4-flash';
+const AI_TIMEOUT = parseInt(process.env.AI_TIMEOUT) || 30000; // 30s default
 
 const saveConversation = async (userId, sessionId, role, content) => {
   await pool.query(
@@ -61,6 +63,7 @@ const chatWithAI = async (userId, sessionId, userMessage) => {
             temperature: 0.7
           },
           {
+            timeout: AI_TIMEOUT,
             headers: {
               'Authorization': `Bearer ${aiApiKey}`,
               'Content-Type': 'application/json'
@@ -73,7 +76,11 @@ const chatWithAI = async (userId, sessionId, userMessage) => {
 
         aiResponse = response.data.choices[0].message.content;
       } catch (error) {
-        console.error('AI API调用失败:', error.response?.data || error.message);
+        if (error.code === 'ECONNABORTED') {
+          logger.warn('AI API 调用超时', { timeout: AI_TIMEOUT });
+        } else {
+          logger.error('AI API 调用失败', { error: error.response?.data || error.message });
+        }
         aiResponse = getFallbackResponse(userMessage);
       }
     } else {

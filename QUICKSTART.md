@@ -1,8 +1,8 @@
-# 智慧康养平台 - 快速启动指南
+# 快速启动指南
 
 ## 项目概述
 
-这是一个功能完整的社区智慧康养平台，包含：
+这是一个功能完整的社区服务平台，包含：
 
 - **后端**：Node.js + Express + MySQL + Redis
 - **前端**：微信小程序（原生开发）
@@ -28,7 +28,7 @@ mysql -u root -p
 然后执行：
 
 ```sql
-source e:/health/health-platform/backend/database/init.sql;
+source backend/database/init.sql;
 ```
 
 或使用命令行：
@@ -56,7 +56,7 @@ cp .env.example .env
 ```env
 DB_HOST=localhost
 DB_PORT=3306
-DB_NAME=health_platform
+DB_NAME=
 DB_USER=root
 DB_PASSWORD=your_password
 
@@ -99,7 +99,7 @@ npm start
 ## 项目结构
 
 ```
-health-platform/
+/
 ├── backend/              # 后端服务
 │   ├── src/
 │   │   ├── config/      # 数据库、Redis配置

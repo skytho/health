@@ -1,7 +1,7 @@
 const jwt = require('jsonwebtoken');
 require('dotenv').config();
 
-const secret = process.env.JWT_SECRET || 'health_platform_secret_key';
+const secret = process.env.JWT_SECRET || '';
 const expiresIn = process.env.JWT_EXPIRES_IN || '7d';
 
 const generateToken = (payload) => {

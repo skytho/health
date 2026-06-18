@@ -1,5 +1,6 @@
 <view class="container {{fontSizeClass}}">
-  <view class="map-container">
+  <!-- 地图 -->
+  <view class="map-wrap">
     <map
       id="map"
       class="map"
@@ -12,111 +13,168 @@
       bindregionchange="onRegionChange"
     ></map>
 
-    <view class="search-bar">
-      <view class="search-input-wrapper">
-        <image src="/assets/icons/search.png" class="search-icon"></image>
-        <input
-          class="search-input"
-          placeholder="搜索医院、诊所、疗养院..."
-          value="{{searchText}}"
-          bindinput="onSearchInput"
-          confirm-type="search"
-          bindconfirm="doSearch"
-        />
-        <view class="clear-btn" wx:if="{{searchText}}" bindtap="clearSearch">
-          <text class="clear-icon">×</text>
+    <!-- 头部栏 -->
+    <view class="top-bar">
+      <view class="back-btn" bindtap="goBack">
+        <text class="back-icon">←</text>
+      </view>
+      <view class="top-title">附近医院</view>
+      <view class="top-spacer"></view>
+    </view>
+
+    <!-- 搜索区 -->
+    <view class="search-area">
+      <view class="search-row">
+        <view class="city-btn" bindtap="showCityInput">
+          <text class="city-icon">📍</text>
+          <text class="city-text">{{currentCity || '北京'}}</text>
+          <text class="city-arrow">▾</text>
+        </view>
+        <view class="search-box">
+          <text class="search-lens">🔍</text>
+          <input
+            class="search-inp"
+            placeholder="搜索医院、诊所..."
+            value="{{searchText}}"
+            bindinput="onSearchInput"
+            confirm-type="search"
+            bindconfirm="doSearch"
+          />
+          <view class="search-clear" wx:if="{{searchText}}" bindtap="clearSearch">
+            <text class="clear-txt">✕</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 城市切换面板 -->
+      <view class="city-panel" wx:if="{{showCityPanel}}">
+        <view class="city-panel-header">
+          <text class="city-panel-title">切换城市</text>
+          <view class="city-panel-close" bindtap="hideCityInput">
+            <text class="cp-close-icon">✕</text>
+          </view>
+        </view>
+        <view class="city-panel-body">
+          <view class="city-input-row">
+            <input
+              class="city-input"
+              placeholder="输入城市名"
+              value="{{areaText}}"
+              bindinput="onAreaInput"
+              confirm-type="search"
+              bindconfirm="changeArea"
+              focus="{{true}}"
+            />
+            <view class="city-go-btn" bindtap="changeArea">
+              <text class="go-btn-text">切换</text>
+            </view>
+          </view>
+          <view class="city-hot">
+            <text class="hot-label">热门城市</text>
+            <view class="hot-list">
+              <view class="hot-item" wx:for="{{hotCities}}" wx:key="*this" bindtap="quickCity" data-city="{{item}}">{{item}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 分类筛选 -->
+      <view class="filter-row">
+        <view
+          class="filter-chip {{currentFilter === 'all' ? 'on' : ''}}"
+          bindtap="setFilter"
+          data-filter="all"
+        >全部</view>
+        <view
+          class="filter-chip {{currentFilter === 'hospital' ? 'on' : ''}}"
+          bindtap="setFilter"
+          data-filter="hospital"
+        >医院</view>
+        <view
+          class="filter-chip {{currentFilter === 'clinic' ? 'on' : ''}}"
+          bindtap="setFilter"
+          data-filter="clinic"
+        >诊所</view>
+        <view
+          class="filter-chip {{currentFilter === 'nursing' ? 'on' : ''}}"
+          bindtap="setFilter"
+          data-filter="nursing"
+        >疗养院</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部：地点详情卡片 -->
+  <view class="detail-card" wx:if="{{selectedPOI}}">
+    <view class="dc-swipe" bindtap="closePanel">
+      <view class="swipe-bar"></view>
+    </view>
+    <view class="dc-top">
+      <view class="dc-type {{selectedPOI.type}}">{{selectedPOI.typeLabel}}</view>
+      <view class="dc-name">{{selectedPOI.title}}</view>
+      <view class="dc-addr">
+        <text class="dc-addr-icon">📍</text>
+        <text class="dc-addr-text">{{selectedPOI.address}}</text>
+      </view>
+      <view class="dc-meta" wx:if="{{selectedPOI.distance || selectedPOI.phone}}">
+        <view class="dc-badge" wx:if="{{selectedPOI.distance}}">
+          <text class="badge-icon">📏</text>
+          <text class="badge-text">{{selectedPOI.distance}}</text>
+        </view>
+        <view class="dc-badge" wx:if="{{selectedPOI.phone}}">
+          <text class="badge-icon">📞</text>
+          <text class="badge-text">{{selectedPOI.phone}}</text>
         </view>
       </view>
     </view>
-
-    <view class="filter-tabs">
-      <view
-        class="tab-item {{currentFilter === 'all' ? 'active' : ''}}"
-        bindtap="setFilter"
-        data-filter="all"
-      >
-        全部
+    <view class="dc-btns">
+      <view class="dc-btn primary" bindtap="openNavigation">
+        <text class="dc-btn-icon">🧭</text>
+        <text class="dc-btn-text">导航前往</text>
       </view>
-      <view
-        class="tab-item {{currentFilter === 'hospital' ? 'active' : ''}}"
-        bindtap="setFilter"
-        data-filter="hospital"
-      >
-        🏥 医院
+      <view class="dc-btn" wx:if="{{selectedPOI.phone}}" bindtap="makePhoneCall">
+        <text class="dc-btn-icon">📞</text>
+        <text class="dc-btn-text">拨打电话</text>
       </view>
-      <view
-        class="tab-item {{currentFilter === 'clinic' ? 'active' : ''}}"
-        bindtap="setFilter"
-        data-filter="clinic"
-      >
-        🏪 诊所
-      </view>
-      <view
-        class="tab-item {{currentFilter === 'nursing' ? 'active' : ''}}"
-        bindtap="setFilter"
-        data-filter="nursing"
-      >
-        🏠 疗养院
-      </view>
-    </view>
-
-    <view class="location-btn" bindtap="goToMyLocation">
-      <image src="/assets/icons/location.png" class="location-icon"></image>
     </view>
   </view>
 
-  <view class="poi-panel" wx:if="{{selectedPOI}}">
-    <view class="poi-header">
-      <view class="poi-title">{{selectedPOI.title}}</view>
-      <view class="close-btn" bindtap="closePanel">
-        <text class="close-icon">×</text>
-      </view>
+  <!-- 底部：地点列表 -->
+  <view class="list-card" wx:if="{{!selectedPOI && poiList.length > 0}}">
+    <view class="lc-handle" bindtap="toggleListExpand">
+      <view class="swipe-bar"></view>
     </view>
-    <view class="poi-info">
-      <view class="poi-row">
-        <text class="poi-label">📍</text>
-        <text class="poi-text">{{selectedPOI.address}}</text>
-      </view>
-      <view class="poi-row" wx:if="{{selectedPOI.distance}}">
-        <text class="poi-label">📏</text>
-        <text class="poi-text">距离：{{selectedPOI.distance}}</text>
-      </view>
+    <view class="lc-header">
+      <text class="lc-title">附近医疗机构</text>
+      <text class="lc-num">{{poiList.length}}处</text>
     </view>
-    <view class="poi-actions">
-      <button class="action-btn nav-btn" bindtap="openNavigation">
-        <text class="btn-icon">🧭</text>
-        <text class="btn-text">导航</text>
-      </button>
-      <button class="action-btn phone-btn" wx:if="{{selectedPOI.phone}}" bindtap="makePhoneCall">
-        <text class="btn-icon">📞</text>
-        <text class="btn-text">电话</text>
-      </button>
-    </view>
-  </view>
-
-  <view class="poi-list" wx:if="{{!selectedPOI && poiList.length > 0}}">
-    <view class="list-header">
-      <text class="list-title">附近地点</text>
-      <text class="list-count">{{poiList.length}}个结果</text>
-    </view>
-    <scroll-view class="list-scroll" scroll-y="true">
+    <scroll-view class="lc-scroll" scroll-y="true" enhanced show-scrollbar="{{false}}">
       <view
-        class="list-item"
+        class="lc-item"
         wx:for="{{poiList}}"
         wx:key="id"
         bindtap="selectPOI"
         data-poi="{{item}}"
       >
-        <view class="item-icon">
-          <image src="{{item.typeIcon}}" class="item-icon-image" mode="aspectFit"></image>
+        <view class="lci-marker {{item.type}}">
+          <text class="lci-marker-emoji">{{item.type === 'hospital' ? '🏥' : (item.type === 'clinic' ? '🏪' : '🏠')}}</text>
         </view>
-        <view class="item-info">
-          <view class="item-title">{{item.title}}</view>
-          <view class="item-address">{{item.address}}</view>
+        <view class="lci-info">
+          <view class="lci-name">{{item.title}}</view>
+          <view class="lci-addr">{{item.address}}</view>
         </view>
-        <view class="item-distance" wx:if="{{item.distance}}">{{item.distance}}</view>
-        <view class="item-arrow">›</view>
+        <view class="lci-right">
+          <view class="lci-dist" wx:if="{{item.distance}}">{{item.distance}}</view>
+          <text class="lci-arrow">›</text>
+        </view>
       </view>
     </scroll-view>
+  </view>
+
+  <!-- 空态 -->
+  <view class="empty-hint" wx:if="{{!selectedPOI && poiList.length === 0}}">
+    <text class="empty-emoji">🗺️</text>
+    <text class="empty-msg">暂未找到附近医疗机构</text>
+    <text class="empty-sub">试试切换城市或更改筛选</text>
   </view>
 </view>
